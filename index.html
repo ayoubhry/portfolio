@@ -51,7 +51,7 @@
           <a href="mailto:ayoub.houraoui.contact@gmail.com" class="nav__social-link" aria-label="Email">
             <i class="fa-solid fa-envelope"></i>
           </a>
-          <a href="https://fr.linkedin.com/in/ayoub-houraoui" target="_blank" rel="noopener" class="nav__social-link" aria-label="LinkedIn">
+          <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" class="nav__social-link" aria-label="LinkedIn">
             <i class="fa-brands fa-linkedin"></i>
           </a>
           <a href="https://github.com/ayoubhry/portfolio" target="_blank" rel="noopener" class="nav__social-link" aria-label="GitHub">
@@ -78,7 +78,7 @@
       <span class="social-sidebar__icon"><i class="fa-solid fa-envelope"></i></span>
       <span class="social-sidebar__label">Email</span>
     </a>
-    <a href="https://fr.linkedin.com/in/ayoub-houraoui" target="_blank" rel="noopener" class="social-sidebar__item">
+    <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" class="social-sidebar__item">
       <span class="social-sidebar__icon"><i class="fa-brands fa-linkedin"></i></span>
       <span class="social-sidebar__label">LinkedIn</span>
     </a>
@@ -291,8 +291,8 @@
                 <span class="about__stat-l">Stage réalisé</span>
               </div>
               <div class="about__stat">
-                <span class="about__stat-n">4</span>
-                <span class="about__stat-l">Certifications</span>
+                <span class="about__stat-n">7</span>
+                <span class="about__stat-l">Certifications</span> <!-- À METTRE À JOUR quand tu ajoutes une certification -->
               </div>
             </div>
           </div>
@@ -360,7 +360,7 @@
               <h3 id="expModalTitle">Stagiaire – Direction des Systèmes d'Information</h3>
               <p class="exp-card__meta">
                 <span><i class="fa-solid fa-location-dot"></i> Mairie d'Hérouville-Saint-Clair</span>
-                <span><i class="fa-solid fa-calendar"></i> Stage 2026 · 5 semaines · BTS SIO 1ʳᵉ année</span>
+                <span><i class="fa-solid fa-calendar"></i> 11 mai – 12 juin 2026 · 5 semaines · BTS SIO 1ʳᵉ année</span>
               </p>
             </div>
           </div>
@@ -540,6 +540,36 @@
             </div>
           </article>
 
+
+          <article class="project-card" data-animate>
+            <div class="project-card__top">
+              <div class="project-card__icon project-card__icon--purple"><i class="fa-solid fa-robot"></i></div>
+              <span class="project-tag">IA · Déc. 2026</span>
+            </div>
+            <h3 class="project-card__title">IA locale &amp; RAG</h3>
+            <p class="project-card__desc">Déploiement d'une IA locale avec RAG dans un conteneur LXC sous Proxmox : llama-server, base vectorielle Qdrant, LlamaIndex, API RAG et interface Open WebUI.</p>
+            <div class="project-card__tags"><span>Proxmox LXC</span><span>llama-server</span><span>Qdrant</span><span>LlamaIndex</span><span>Open WebUI</span></div>
+          </article>
+
+          <article class="project-card" data-animate data-delay="80">
+            <div class="project-card__top">
+              <div class="project-card__icon project-card__icon--orange"><i class="fa-solid fa-sitemap"></i></div>
+              <span class="project-tag">Réseau</span>
+            </div>
+            <h3 class="project-card__title">Architecture 3 tiers &amp; DMZ</h3>
+            <p class="project-card__desc">Mise en œuvre d'une architecture 3 tiers avec zone démilitarisée sous Cisco Packet Tracer, segmentation du réseau et tests de connectivité.</p>
+            <div class="project-card__tags"><span>Packet Tracer</span><span>DMZ</span><span>3 tiers</span></div>
+          </article>
+
+          <article class="project-card" data-animate data-delay="160">
+            <div class="project-card__top">
+              <div class="project-card__icon project-card__icon--red"><i class="fa-solid fa-lock"></i></div>
+              <span class="project-tag">Sécurité</span>
+            </div>
+            <h3 class="project-card__title">Sécurisation des services</h3>
+            <p class="project-card__desc">Mise en place de SSL/TLS, protection contre le brute-force avec Fail2Ban, pare-feu UFW et serveur FTP ProFTPD en environnement de TP.</p>
+            <div class="project-card__tags"><span>SSL/TLS</span><span>Fail2Ban</span><span>UFW</span><span>ProFTPD</span></div>
+          </article>
         </div>
         
         <!-- Insérer juste après la fin de la grille des cartes de projets -->
@@ -733,6 +763,24 @@
                   </div>
                 </div>
 
+                <!-- ══════════ EMPLACEMENT : NOUVELLE CERTIFICATION ══════════
+                     Pour en ajouter une : copie une slide ci-dessus (ex. "IT Customer Support Basics"),
+                     colle-la JUSTE AVANT cette slide « Bientôt », puis change image / titre / date / ID.
+                     Mets l'image dans assets/certs/. Quand tu as ajouté la tienne, supprime cette slide. -->
+                <div class="cisco-carousel__slide" data-placeholder>
+                  <div class="cisco-carousel__slide-inner">
+                    <div class="cisco-cert-wrap cisco-cert-wrap--icon">
+                      <div class="cisco-cert-icon-badge cisco-cert-icon-badge--ghost"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                    <div class="cisco-cert-info">
+                      <span class="cert-status cert-status--soon">Bientôt</span>
+                      <h4>Nouvelle certification</h4>
+                      <p>Emplacement réservé · titre, date et identifiant à compléter</p>
+                      <span class="cisco-cert-id">ID : à venir</span>
+                    </div>
+                  </div>
+                </div>
+
               </div><!-- /.cisco-carousel__track -->
             </div><!-- /.cisco-carousel__track-wrap -->
 
@@ -798,6 +846,23 @@
                       <span class="cert-status cert-status--done">Délivré le 11 juin 2026 · Cisco</span>
                       <h3>Introduction to Packet Tracer</h3>
                       <p>Modélisation de réseaux IP &amp; systèmes IoT avec Cisco Packet Tracer · Badge vérifié</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ══════════ EMPLACEMENT : NOUVEAU BADGE ══════════
+                     Pour en ajouter un : copie une slide badge ci-dessus (image Credly 340×340),
+                     colle-la JUSTE AVANT cette slide « Bientôt », puis change l'URL de l'image, le titre et la date.
+                     Quand tu as ajouté le tien, supprime cette slide. -->
+                <div class="cisco-carousel__slide" data-placeholder>
+                  <div class="cisco-carousel__slide-inner">
+                    <div class="cert-badge-wrap">
+                      <div class="cisco-cert-icon-badge cisco-cert-icon-badge--ghost"><i class="fa-solid fa-plus"></i></div>
+                    </div>
+                    <div class="cert-badge-info">
+                      <span class="cert-status cert-status--soon">Bientôt</span>
+                      <h3>Nouveau badge</h3>
+                      <p>Emplacement réservé · titre, émetteur et date à compléter</p>
                     </div>
                   </div>
                 </div>
@@ -891,7 +956,7 @@
       <p class="footer__name">Ayoub Houraoui</p>
       <p class="footer__sub">BTS SIO · SISR · Caen — <span id="footerYear"></span></p>
       <div class="footer__socials">
-        <a href="https://fr.linkedin.com/in/ayoub-houraoui" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
         <a href="https://github.com/ayoubhry/portfolio"     target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
         <a href="mailto:ayoub.houraoui.contact@gmail.com"   aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
       </div>

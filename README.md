@@ -7,7 +7,7 @@
 [![HTML 5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](#)
 [![CSS 3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](#)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](#)
-[![BTS SIO](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://fr.linkedin.com/in/ayoub-houraoui)
+[![BTS SIO](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ayoub-houraoui/)
 
 ---
 
@@ -67,10 +67,19 @@ portfolio/
 
 ---
 
+## Ajouter une certification ou un badge
+
+Dans `index.html`, section **Certifications**, deux emplacements « Bientôt » (attribut `data-placeholder`)
+attendent tes prochains éléments : un à la fin du carrousel des certifications, un à la fin du carrousel des badges.
+Les commentaires `EMPLACEMENT` expliquent quoi copier-coller. Pense aussi à mettre à jour le compteur
+« Certifications » dans la section À propos.
+
+---
+
 ## Contact
 
 - **Email :** ayoub.houraoui.contact@gmail.com
-- **LinkedIn :** [linkedin.com/in/ayoub-houraoui](https://fr.linkedin.com/in/ayoub-houraoui)
+- **LinkedIn :** [linkedin.com/in/ayoub-houraoui](https://www.linkedin.com/in/ayoub-houraoui/)
 - **GitHub :** [github.com/ayoubhry](https://github.com/ayoubhry)
 
 ---

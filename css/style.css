@@ -1895,3 +1895,15 @@ footer {
   .contact__text   { text-align: center; }
   .contact__list li { flex-direction: column; align-items: center; text-align: center; gap: .4rem; }
 }
+
+
+/* ── Emplacements « Bientôt » (nouvelles certifications / badges) ── */
+.cisco-cert-icon-badge--ghost{
+  background:transparent; color:var(--text-2);
+  border:2px dashed var(--border); box-shadow:none;
+}
+.cert-badge-wrap .cisco-cert-icon-badge--ghost{margin:auto}
+.cert-status--soon{
+  background:transparent; color:var(--text-2);
+  border:1.5px dashed var(--border);
+}
