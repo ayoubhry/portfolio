@@ -1024,6 +1024,8 @@ section { padding: 5rem 0; }
   color: var(--text-3);
   margin-top: .3rem !important;
 }
+.cert-school:has(.school-logo) { display:flex; align-items:center; gap:.6rem; }
+.cert-school .school-logo { height:30px; width:auto; max-width:90px; object-fit:contain; flex-shrink:0; }
 .cert-year {
   font-family: var(--ff-head);
   font-size: .8rem;
@@ -1148,6 +1150,7 @@ section { padding: 5rem 0; }
 .cisco-cert-img {
   width: 100%;
   height: auto;
+  aspect-ratio: 1938 / 1313; /* toutes les cartes gardent la même taille */
   display: block;
   border-radius: 10px;
   object-fit: contain;
@@ -1222,12 +1225,12 @@ section { padding: 5rem 0; }
 /* ── Cisco Networking Academy (legacy icon class) ── */
 .certs-group__icon--cisco { background: rgba(0,114,197,.12); color: #0072c5; }
 
-/* ── Slides icônes (PIX, Hack) sans image ── */
+/* ── Slides icônes (Hack) sans image — même hauteur que les cartes avec certificat ── */
 .cisco-cert-wrap--icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 160px;
+  aspect-ratio: 1938 / 1313; /* = ratio des images de certificats */
 }
 .cisco-cert-icon-badge {
   width: 110px;
@@ -1907,3 +1910,11 @@ footer {
   background:transparent; color:var(--text-2);
   border:1.5px dashed var(--border);
 }
+
+/* Icône de badge bleu Cisco (badge sans image officielle) */
+.cisco-cert-icon-badge--cisco{
+  background: radial-gradient(135deg, rgba(0,114,197,.2) 0%, rgba(0,114,197,.06) 100%);
+  color:#0072c5;
+  box-shadow:0 4px 24px rgba(0,114,197,.28), 0 0 0 2px rgba(0,114,197,.18);
+}
+.cert-badge-wrap .cisco-cert-icon-badge--cisco{margin:auto}
