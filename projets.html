@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Réalisations et projets d'infrastructure, réseaux et cybersécurité d'Ayoub Houraoui." />
+  <meta name="author" content="Ayoub Houraoui" />
+  <title>Projets | Ayoub HOURAOUI</title>
+
+  <!-- Open Graph / LinkedIn -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://ayoubhry.github.io/portfolio/projets.html" />
+  <meta property="og:title"       content="Projets | Ayoub HOURAOUI" />
+  <meta property="og:description" content="Réalisations et projets d'infrastructure, réseaux et cybersécurité d'Ayoub Houraoui." />
+  <meta property="og:image"       content="https://ayoubhry.github.io/portfolio/assets/img/portfolio.jpeg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700;12..96,800&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;1,6..12,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="projets">
+
+  <!-- ── NAVBAR ──────────────────────────────────────── -->
+  <header id="navbar">
+    <nav class="nav container">
+      <a href="index.html" class="nav__logo">Ayoub HOURAOUI<span>.</span></a>
+
+      <ul class="nav__links" id="navLinks">
+        <li><a href="index.html"          class="nav__link" data-page="home">Accueil</a></li>
+        <li><a href="experience.html"     class="nav__link" data-page="experience">Expérience</a></li>
+        <li><a href="projets.html"        class="nav__link" data-page="projets">Projets</a></li>
+        <li><a href="github.html"         class="nav__link" data-page="github">GitHub</a></li>
+        <li><a href="certifications.html" class="nav__link" data-page="certifications">Certifications</a></li>
+        <li><a href="index.html#contact"  class="nav__link" data-page="contact">Contact</a></li>
+        
+        <li>
+          <button class="theme-toggle" id="themeToggle" aria-label="Changer le thème">
+            <i class="fa-solid fa-sun"  id="iconSun"></i>
+            <i class="fa-solid fa-moon" id="iconMoon"></i>
+          </button>
+        </li>
+        <li>
+          <a href="assets/cv/CV_Houraoui.pdf" download class="btn btn--sm btn--primary">
+            <i class="fa-solid fa-download"></i> CV
+          </a>
+        </li>
+        <!-- Liens sociaux — visibles uniquement dans le menu mobile -->
+        <li class="nav__social-row" aria-label="Liens sociaux">
+          <a href="mailto:ayoub.houraoui.contact@gmail.com" class="nav__social-link" aria-label="Email">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" class="nav__social-link" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+          <a href="https://github.com/ayoubhry/portfolio" target="_blank" rel="noopener" class="nav__social-link" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav__right-mobile">
+        <button class="theme-toggle" id="themeToggleMobile" aria-label="Changer le thème">
+          <i class="fa-solid fa-sun"></i>
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="nav__burger" id="burgerBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ── SIDEBAR FLOTTANTE ───────────────────────────── -->
+  <aside class="social-sidebar" id="socialSidebar" aria-label="Liens sociaux">
+    <a href="mailto:ayoub.houraoui.contact@gmail.com" class="social-sidebar__item">
+      <span class="social-sidebar__icon"><i class="fa-solid fa-envelope"></i></span>
+      <span class="social-sidebar__label">Email</span>
+    </a>
+    <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" class="social-sidebar__item">
+      <span class="social-sidebar__icon"><i class="fa-brands fa-linkedin"></i></span>
+      <span class="social-sidebar__label">LinkedIn</span>
+    </a>
+    <a href="https://github.com/ayoubhry/portfolio" target="_blank" rel="noopener" class="social-sidebar__item">
+      <span class="social-sidebar__icon"><i class="fa-brands fa-github"></i></span>
+      <span class="social-sidebar__label">GitHub</span>
+    </a>
+    <button class="social-sidebar__toggle" id="socialSidebarToggle" aria-label="Réduire les raccourcis" aria-expanded="true">
+      <i class="fa-solid fa-chevron-up"></i>
+    </button>
+  </aside>
+
+  <main class="page">
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <p class="section-label">Projets</p>
+          <h2 class="section-title">Réalisations & Expériences</h2>
+          <p class="section-desc">Ce que j'ai concrètement mis en œuvre durant ma formation et mon stage.</p>
+        </div>
+
+        <div class="projects__grid">
+
+          <article class="project-card" data-animate>
+            <div class="project-card__top">
+              <div class="project-card__icon project-card__icon--orange">
+                <i class="fa-solid fa-network-wired"></i>
+              </div>
+              <span class="project-tag">Réseau</span>
+            </div>
+            <h3 class="project-card__title">Infrastructure VLAN</h3>
+            <p class="project-card__desc">Conception d'une infrastructure réseau segmentée avec VLAN, configuration de switchs et routeurs via Cisco Packet Tracer.</p>
+            <div class="project-card__tags">
+              <span class="tag-clickable" data-tag="vlan">Cisco PT</span><span class="tag-clickable" data-tag="vlan">VLAN</span><span class="tag-clickable" data-tag="vlan">Switch</span><span class="tag-clickable" data-tag="vlan">Routeur</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-animate data-delay="160">
+            <div class="project-card__top">
+              <div class="project-card__icon project-card__icon--green">
+                <i class="fa-brands fa-linux"></i>
+              </div>
+              <span class="project-tag">Serveur</span>
+            </div>
+            <h3 class="project-card__title">Serveur Linux – Docker & Samba</h3>
+            <p class="project-card__desc">Déploiement Debian avec conteneurisation Docker, partage Samba et virtualisation via VirtualBox / Proxmox.</p>
+            <div class="project-card__tags">
+              <span class="tag-clickable" data-tag="Debian">Debian</span><span class="tag-clickable" data-tag="docker">Docker</span><span class="tag-clickable" data-tag="Samba">Samba</span><span class="tag-clickable" data-tag="Proxmox">Proxmox</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-animate data-delay="80">
+            <div class="project-card__top">
+              <div class="project-card__icon project-card__icon--red">
+                <i class="fa-solid fa-user-secret"></i>
+              </div>
+              <span class="project-tag">Cybersécurité</span>
+            </div>
+            <h3 class="project-card__title">Audit & Tests de Sécurité</h3>
+            <p class="project-card__desc">Tests de pénétration en environnement contrôlé : NMAP, payloads Windows, campagne phishing et Social Engineering Toolkit.</p>
+            <div class="project-card__tags">
+              <span class="tag-clickable" data-tag="Kali">Kali</span><span class="tag-clickable" data-tag="NMAP">NMAP</span><span class="tag-clickable" data-tag="SET">SET</span><span class="tag-clickable" data-tag="Phishing">Phishing</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-animate data-delay="160">
+            <div class="project-card__top">
+              <div class="project-card__icon project-card__icon--blue">
+                <i class="fa-brands fa-windows"></i>
+              </div>
+              <span class="project-tag">Windows</span>
+            </div>
+            <h3 class="project-card__title">Active Directory</h3>
+            <p class="project-card__desc">Déploiement et administration d'un AD sous Windows Server 2016 : utilisateurs, GPO, DNS, DHCP et gestion des droits.</p>
+            <div class="project-card__tags">
+              <span class="tag-clickable" data-tag="active-directory">WS 2016</span><span class="tag-clickable" data-tag="active-directory">AD</span><span class="tag-clickable" data-tag="active-directory">GPO</span><span class="tag-clickable" data-tag="active-directory">DNS/DHCP</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-animate data-delay="240">
+            <div class="project-card__top">
+              <div class="project-card__icon project-card__icon--purple">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <span class="project-tag">Web</span>
+            </div>
+            <h3 class="project-card__title">Développement Web</h3>
+            <p class="project-card__desc">Sites et applications dynamiques PHP/MySQL dans le cadre du BTS, gestion BDD via phpMyAdmin, déploiement WAMP.</p>
+            <div class="project-card__tags">
+              <span class="tag-clickable" data-tag="HTML/CSS">HTML/CSS</span><span class="tag-clickable" data-tag="PHP">PHP</span><span class="tag-clickable" data-tag="MySQL">MySQL</span><span class="tag-clickable" data-tag="WAMP">WAMP</span>
+            </div>
+          </article>
+
+
+          <article class="project-card" data-animate>
+            <div class="project-card__top">
+              <div class="project-card__icon project-card__icon--purple"><i class="fa-solid fa-robot"></i></div>
+              <span class="project-tag">IA · Déc. 2026</span>
+            </div>
+            <h3 class="project-card__title">IA locale &amp; RAG</h3>
+            <p class="project-card__desc">Déploiement d'une IA locale avec RAG dans un conteneur LXC sous Proxmox : llama-server, base vectorielle Qdrant, LlamaIndex, API RAG et interface Open WebUI.</p>
+            <div class="project-card__tags"><span>Proxmox LXC</span><span>llama-server</span><span>Qdrant</span><span>LlamaIndex</span><span>Open WebUI</span></div>
+          </article>
+
+          <article class="project-card" data-animate data-delay="80">
+            <div class="project-card__top">
+              <div class="project-card__icon project-card__icon--orange"><i class="fa-solid fa-sitemap"></i></div>
+              <span class="project-tag">Réseau</span>
+            </div>
+            <h3 class="project-card__title">Architecture 3 tiers &amp; DMZ</h3>
+            <p class="project-card__desc">Mise en œuvre d'une architecture 3 tiers avec zone démilitarisée sous Cisco Packet Tracer, segmentation du réseau et tests de connectivité.</p>
+            <div class="project-card__tags"><span>Packet Tracer</span><span>DMZ</span><span>3 tiers</span></div>
+          </article>
+
+          <article class="project-card" data-animate data-delay="160">
+            <div class="project-card__top">
+              <div class="project-card__icon project-card__icon--red"><i class="fa-solid fa-lock"></i></div>
+              <span class="project-tag">Sécurité</span>
+            </div>
+            <h3 class="project-card__title">Sécurisation des services</h3>
+            <p class="project-card__desc">Mise en place de SSL/TLS, protection contre le brute-force avec Fail2Ban, pare-feu UFW et serveur FTP ProFTPD en environnement de TP.</p>
+            <div class="project-card__tags"><span>SSL/TLS</span><span>Fail2Ban</span><span>UFW</span><span>ProFTPD</span></div>
+          </article>
+        </div>
+        
+        <!-- Insérer juste après la fin de la grille des cartes de projets -->
+        <div class="projects__more">
+          <a href="https://ayoubhry.github.io/docs" class="btn btn--primary" target="_blank">
+            <i class="fa-solid fa-book"></i> Ma Documentation
+          </a>
+        </div>
+        
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ───────────────────────────────────────── -->
+  <footer>
+    <div class="container footer__inner">
+      <p class="footer__name">Ayoub Houraoui</p>
+      <p class="footer__sub">BTS SIO · SISR · Caen — <span id="footerYear"></span></p>
+      <div class="footer__socials">
+        <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/ayoubhry/portfolio"     target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="mailto:ayoub.houraoui.contact@gmail.com"   aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── UI FIXE (audio + assistant) ─────────────────── -->
+  <button id="audioControl" class="audio-toggle" aria-label="Activer/Désactiver le son">
+    <i class="fa-solid fa-volume-xmark" id="audioIcon"></i>
+  </button>
+
+  <audio id="bgMusic" src="assets/audio/background.mp3" loop></audio>
+
+  <!-- Bulle de dialogue (apparaît au clic sur l'assistant) -->
+  <div id="speechBubble" class="speech-bubble speech-bubble--hidden" aria-live="polite">
+    <p id="speechText"></p>
+  </div>
+
+  <!-- Assistant GIF cliquable -->
+  <button class="assistant" id="assistant" aria-label="Cliquer pour interagir">
+    <img src="assets/img/assistant.gif" alt="Assistant animé" draggable="false" />
+  </button>
+
+  <!-- ── TAG MODAL ──────────────────────────────────────── -->
+  <div id="tagModal" class="tag-modal" role="dialog" aria-modal="true" aria-labelledby="tagModalTitle" aria-hidden="true">
+    <div class="tag-modal__backdrop"></div>
+    <div class="tag-modal__panel">
+      <button class="tag-modal__close" id="tagModalClose" aria-label="Fermer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="tag-modal__icon-wrap" id="tagModalIconWrap">
+        <i id="tagModalIcon" class="fa-solid fa-circle-info"></i>
+      </div>
+      <h3 class="tag-modal__title" id="tagModalTitle">Titre</h3>
+      <p class="tag-modal__desc" id="tagModalDesc">Description</p>
+      <a id="tagModalBtn" href="#" target="_blank" rel="noopener" class="btn btn--primary tag-modal__cta">
+        <i class="fa-brands fa-github"></i> Voir le dépôt
+      </a>
+    </div>
+  </div>
+
+  <!-- ── SCRIPTS ──────────────────────────────────────── -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>

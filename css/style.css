@@ -1911,10 +1911,77 @@ footer {
   border:1.5px dashed var(--border);
 }
 
-/* Icône de badge bleu Cisco (badge sans image officielle) */
-.cisco-cert-icon-badge--cisco{
-  background: radial-gradient(135deg, rgba(0,114,197,.2) 0%, rgba(0,114,197,.06) 100%);
-  color:#0072c5;
-  box-shadow:0 4px 24px rgba(0,114,197,.28), 0 0 0 2px rgba(0,114,197,.18);
+
+/* ═══════════════ PAGES SÉPARÉES ═══════════════ */
+/* Sous-pages : le contenu démarre sous la barre de navigation fixe */
+main.page > section:first-of-type { padding-top: 8.5rem; min-height: 70vh; }
+
+/* ═══════════════ PAGE GITHUB ═══════════════ */
+.gh-profile{
+  display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap;
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg);
+  padding:1.5rem; box-shadow:var(--shadow-sm); margin-bottom:1.75rem;
 }
-.cert-badge-wrap .cisco-cert-icon-badge--cisco{margin:auto}
+.gh-profile__avatar{ width:80px; height:80px; border-radius:50%; border:3px solid var(--accent-light); object-fit:cover; background:var(--surface-2); }
+.gh-profile__info{ flex:1 1 220px; min-width:0; }
+.gh-profile__info h3{ font-family:var(--ff-head); font-size:1.3rem; color:var(--text); margin-bottom:.2rem; }
+.gh-profile__info p{ color:var(--text-2); font-size:.95rem; }
+.gh-stats{ display:flex; gap:1.5rem; }
+.gh-stat{ text-align:center; }
+.gh-stat strong{ display:block; font-family:var(--ff-head); font-size:1.6rem; color:var(--accent); line-height:1.1; }
+.gh-stat span{ font-size:.78rem; color:var(--text-3); text-transform:uppercase; letter-spacing:.05em; }
+
+.gh-toolbar{ display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; margin-bottom:1rem; }
+.gh-search{
+  flex:1 1 240px; display:flex; align-items:center; gap:.6rem;
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--r);
+  padding:0 .9rem; color:var(--text-3);
+}
+.gh-search:focus-within{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light); }
+.gh-search input{ flex:1; border:0; outline:0; background:transparent; padding:.7rem 0; font:inherit; color:var(--text); }
+.gh-select{
+  background:var(--surface); color:var(--text); border:1px solid var(--border);
+  border-radius:var(--r); padding:.7rem .9rem; font:inherit; cursor:pointer;
+}
+.gh-check{ display:flex; align-items:center; gap:.45rem; color:var(--text-2); font-size:.9rem; cursor:pointer; user-select:none; }
+.gh-check input{ accent-color:var(--accent); width:16px; height:16px; }
+
+.gh-filters{ display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.75rem; }
+.gh-chip{
+  background:var(--surface); color:var(--text-2); border:1px solid var(--border);
+  border-radius:999px; padding:.35rem .85rem; font:inherit; font-size:.82rem; cursor:pointer;
+  transition:all var(--t);
+}
+.gh-chip:hover{ border-color:var(--accent); color:var(--accent); }
+.gh-chip.is-active{ background:var(--accent); border-color:var(--accent); color:#fff; }
+
+.gh-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.25rem; }
+.gh-card{
+  display:flex; flex-direction:column; gap:.8rem;
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg);
+  padding:1.35rem; box-shadow:var(--shadow-sm);
+  transition:transform var(--t), box-shadow var(--t), border-color var(--t);
+}
+.gh-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:var(--accent); }
+.gh-card__top{ display:flex; align-items:center; gap:.55rem; flex-wrap:wrap; }
+.gh-card__folder{ color:var(--accent); }
+.gh-card__name{ font-family:var(--ff-head); font-weight:700; font-size:1.05rem; color:var(--text); text-decoration:none; word-break:break-word; }
+.gh-card__name:hover{ color:var(--accent); }
+.gh-badge{ font-size:.68rem; font-weight:700; color:var(--text-2); border:1px solid var(--border); border-radius:999px; padding:.1rem .5rem; }
+.gh-card__desc{ color:var(--text-2); font-size:.92rem; line-height:1.55; flex:1; }
+.gh-card__topics{ display:flex; flex-wrap:wrap; gap:.4rem; }
+.gh-topic{ font-size:.72rem; font-weight:600; color:var(--accent); background:var(--accent-light); border-radius:999px; padding:.2rem .6rem; }
+.gh-card__meta{ display:flex; flex-wrap:wrap; gap:.4rem 1rem; color:var(--text-3); font-size:.8rem; }
+.gh-meta{ display:inline-flex; align-items:center; gap:.35rem; }
+.gh-meta--date{ margin-left:auto; }
+.gh-dot{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+.gh-card__actions{ display:flex; gap:.6rem; }
+.gh-card--skeleton{ min-height:190px; background:linear-gradient(100deg,var(--surface) 30%,var(--surface-2) 50%,var(--surface) 70%); background-size:200% 100%; animation:ghShimmer 1.3s infinite linear; }
+@keyframes ghShimmer{ to{ background-position:-200% 0; } }
+.gh-empty,.gh-error{ text-align:center; color:var(--text-2); margin-top:2rem; }
+.gh-error a{ color:var(--accent); font-weight:600; }
+@media (max-width:560px){
+  .gh-stats{ width:100%; justify-content:space-around; }
+  .gh-grid{ grid-template-columns:1fr; }
+  .gh-meta--date{ margin-left:0; }
+}

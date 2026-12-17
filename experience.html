@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Expérience professionnelle et stage d'Ayoub Houraoui, BTS SIO SISR." />
+  <meta name="author" content="Ayoub Houraoui" />
+  <title>Expérience | Ayoub HOURAOUI</title>
+
+  <!-- Open Graph / LinkedIn -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://ayoubhry.github.io/portfolio/experience.html" />
+  <meta property="og:title"       content="Expérience | Ayoub HOURAOUI" />
+  <meta property="og:description" content="Expérience professionnelle et stage d'Ayoub Houraoui, BTS SIO SISR." />
+  <meta property="og:image"       content="https://ayoubhry.github.io/portfolio/assets/img/portfolio.jpeg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700;12..96,800&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;1,6..12,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="experience">
+
+  <!-- ── NAVBAR ──────────────────────────────────────── -->
+  <header id="navbar">
+    <nav class="nav container">
+      <a href="index.html" class="nav__logo">Ayoub HOURAOUI<span>.</span></a>
+
+      <ul class="nav__links" id="navLinks">
+        <li><a href="index.html"          class="nav__link" data-page="home">Accueil</a></li>
+        <li><a href="experience.html"     class="nav__link" data-page="experience">Expérience</a></li>
+        <li><a href="projets.html"        class="nav__link" data-page="projets">Projets</a></li>
+        <li><a href="github.html"         class="nav__link" data-page="github">GitHub</a></li>
+        <li><a href="certifications.html" class="nav__link" data-page="certifications">Certifications</a></li>
+        <li><a href="index.html#contact"  class="nav__link" data-page="contact">Contact</a></li>
+        
+        <li>
+          <button class="theme-toggle" id="themeToggle" aria-label="Changer le thème">
+            <i class="fa-solid fa-sun"  id="iconSun"></i>
+            <i class="fa-solid fa-moon" id="iconMoon"></i>
+          </button>
+        </li>
+        <li>
+          <a href="assets/cv/CV_Houraoui.pdf" download class="btn btn--sm btn--primary">
+            <i class="fa-solid fa-download"></i> CV
+          </a>
+        </li>
+        <!-- Liens sociaux — visibles uniquement dans le menu mobile -->
+        <li class="nav__social-row" aria-label="Liens sociaux">
+          <a href="mailto:ayoub.houraoui.contact@gmail.com" class="nav__social-link" aria-label="Email">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" class="nav__social-link" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+          <a href="https://github.com/ayoubhry/portfolio" target="_blank" rel="noopener" class="nav__social-link" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav__right-mobile">
+        <button class="theme-toggle" id="themeToggleMobile" aria-label="Changer le thème">
+          <i class="fa-solid fa-sun"></i>
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="nav__burger" id="burgerBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ── SIDEBAR FLOTTANTE ───────────────────────────── -->
+  <aside class="social-sidebar" id="socialSidebar" aria-label="Liens sociaux">
+    <a href="mailto:ayoub.houraoui.contact@gmail.com" class="social-sidebar__item">
+      <span class="social-sidebar__icon"><i class="fa-solid fa-envelope"></i></span>
+      <span class="social-sidebar__label">Email</span>
+    </a>
+    <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" class="social-sidebar__item">
+      <span class="social-sidebar__icon"><i class="fa-brands fa-linkedin"></i></span>
+      <span class="social-sidebar__label">LinkedIn</span>
+    </a>
+    <a href="https://github.com/ayoubhry/portfolio" target="_blank" rel="noopener" class="social-sidebar__item">
+      <span class="social-sidebar__icon"><i class="fa-brands fa-github"></i></span>
+      <span class="social-sidebar__label">GitHub</span>
+    </a>
+    <button class="social-sidebar__toggle" id="socialSidebarToggle" aria-label="Réduire les raccourcis" aria-expanded="true">
+      <i class="fa-solid fa-chevron-up"></i>
+    </button>
+  </aside>
+
+  <main class="page">
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <p class="section-label">Expérience professionnelle</p>
+          <h2 class="section-title">Mon stage à la Mairie d'Hérouville-Saint-Clair</h2>
+          <p class="section-desc">Un aperçu — clique sur la carte pour voir le détail complet.</p>
+        </div>
+
+        <!-- Carte aperçu, cliquable → ouvre le modal -->
+        <button class="project-card exp-preview" id="expOpenBtn" data-animate aria-haspopup="dialog" aria-controls="expModal">
+          <div class="project-card__top">
+            <div class="project-card__icon project-card__icon--blue">
+              <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <span class="project-tag">Stage 2026</span>
+          </div>
+          <h3 class="project-card__title">Direction des Systèmes d'Information</h3>
+          <p class="project-card__org">Mairie d'Hérouville-Saint-Clair</p>
+          <p class="project-card__desc">Administration du parc informatique, support aux utilisateurs, gestion de l'infrastructure réseau et des serveurs de la collectivité territoriale (dont un EHPAD), déploiement d'une infrastructure HomeLab (Docker/Portainer) et projets de scripting Python.</p>
+          <div class="project-card__tags">
+            <span class="tag-clickable" data-tag="GLPI">GLPI</span><span class="tag-clickable" data-tag="vlan">Réseau / VLAN</span><span class="tag-clickable" data-tag="docker">Docker &amp; Portainer</span><span class="tag-clickable" data-tag="Python">Python</span>
+          </div>
+          <span class="exp-preview__cta"><i class="fa-solid fa-arrow-up-right-and-arrow-down-left-from-center"></i> Voir le détail complet</span>
+        </button>
+
+        <!-- OBJECTIFS 2E ANNÉE -->
+        <div class="exp-goals" data-animate>
+          <div class="exp-goals__icon"><i class="fa-solid fa-bullseye"></i></div>
+          <div>
+            <h3>Objectifs pour mon stage de 2ᵉ année</h3>
+            <p>
+              Approfondir l'administration systèmes et réseaux, gagner en autonomie,
+              participer à des projets techniques et développer mes compétences en
+              sécurité informatique.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── EXPÉRIENCE — MODAL DÉTAIL ────────────────────── -->
+    <div id="expModal" class="exp-modal" role="dialog" aria-modal="true" aria-labelledby="expModalTitle" aria-hidden="true">
+      <div class="exp-modal__backdrop" id="expModalBackdrop"></div>
+      <div class="exp-modal__panel">
+        <button class="exp-modal__close" id="expModalClose" aria-label="Fermer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="exp-modal__scroll">
+        <div class="exp-card">
+
+          <div class="exp-card__header">
+            <div class="exp-card__icon"><i class="fa-solid fa-building-columns"></i></div>
+            <div class="exp-card__heading">
+              <h3 id="expModalTitle">Stagiaire – Direction des Systèmes d'Information</h3>
+              <p class="exp-card__meta">
+                <span><i class="fa-solid fa-location-dot"></i> Mairie d'Hérouville-Saint-Clair</span>
+                <span><i class="fa-solid fa-calendar"></i> 11 mai – 12 juin 2026 · 5 semaines · BTS SIO 1ʳᵉ année</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- CONTEXTE -->
+          <div class="exp-block">
+            <h4><i class="fa-solid fa-circle-info"></i> Contexte</h4>
+            <p>
+              La Direction des Systèmes d'Information (DSI) de la mairie d'Hérouville-Saint-Clair
+              gère le parc informatique, le réseau et les outils numériques utilisés par
+              l'ensemble des services de la collectivité territoriale (agents municipaux,
+              écoles, services administratifs, EHPAD...). C'est dans ce service que j'ai effectué
+              mon stage de 1ʳᵉ année de BTS SIO, durant 5 semaines réparties entre missions de
+              terrain (support, réseau, sensibilisation) et un projet personnel de déploiement
+              d'infrastructure (HomeLab).
+            </p>
+          </div>
+
+          <!-- MISSIONS -->
+          <div class="exp-block">
+            <h4><i class="fa-solid fa-list-check"></i> Missions</h4>
+            <ul class="exp-list">
+              <li><strong>Support et sensibilisation des utilisateurs</strong> — sensibilisation du personnel (notamment d'un EHPAD) au phishing et à la charte informatique, en présentiel</li>
+              <li><strong>Gestion du parc informatique</strong> — inventaire du parc via GLPI, suivi de tickets, déploiement et configuration de postes sous Debian/Ubuntu Server</li>
+              <li><strong>Administration de l'infrastructure réseau et des serveurs</strong> — conception et configuration de VLAN (adressage IP, routage, tests de connectivité) sous Cisco Packet Tracer, puis déploiement d'une infrastructure HomeLab complète (Docker/Portainer) avec une quinzaine de services</li>
+              <li><strong>Projets complémentaires</strong> — développement de scripts Python de web scraping, création d'un portfolio et d'une documentation technique en ligne (GitHub Pages)</li>
+            </ul>
+          </div>
+
+          <!-- OUTILS UTILISÉS -->
+          <div class="exp-block">
+            <h4><i class="fa-solid fa-toolbox"></i> Outils utilisés</h4>
+            <div class="exp-tags">
+              <span class="exp-tag">GLPI</span>
+              <span class="exp-tag">Cisco Packet Tracer</span>
+              <span class="exp-tag">Debian / Ubuntu Server</span>
+              <span class="exp-tag">Docker &amp; Portainer</span>
+              <span class="exp-tag">Homepage (dashboard)</span>
+              <span class="exp-tag">Réseau / VLAN</span>
+              <span class="exp-tag">WireGuard (VPN)</span>
+              <span class="exp-tag">Fail2Ban</span>
+              <span class="exp-tag">NextCloud</span>
+              <span class="exp-tag">Grafana</span>
+              <span class="exp-tag">Python</span>
+              <span class="exp-tag">GitHub Pages</span>
+            </div>
+          </div>
+
+          <!-- RÉALISATIONS CONCRÈTES -->
+          <div class="exp-block">
+            <h4><i class="fa-solid fa-star"></i> Ce que j'ai réalisé</h4>
+            <ul class="exp-list">
+              <li>Déployé une infrastructure HomeLab complète sous Docker/Portainer, avec plus de 15 services conteneurisés (NextCloud, GLPI, Grafana, Home Assistant, WireGuard, Mattermost, phpMyAdmin...)</li>
+              <li>Conçu et configuré un réseau segmenté en VLAN (adressage IP, routage, tests de ping) sous Cisco Packet Tracer</li>
+              <li>Réalisé l'inventaire complet du parc informatique et le suivi des tickets via GLPI</li>
+              <li>Sensibilisé le personnel d'un EHPAD au phishing et à la charte informatique</li>
+              <li>Développé des scripts Python de web scraping (menus Uber Eats, offres d'emploi APEC, trafic routier), avec portage d'une version .apk fonctionnant via Termux</li>
+              <li>Créé et publié un portfolio personnel et une documentation technique sur GitHub Pages</li>
+              <li>Obtenu plusieurs certifications Cisco Packet Tracer (Introduction, Explorer l'IoT, Exploration des réseaux, IT Customer Support Basics), valorisées sur LinkedIn</li>
+            </ul>
+          </div>
+
+          <!-- COMPÉTENCES ACQUISES -->
+          <div class="exp-block">
+            <h4><i class="fa-solid fa-graduation-cap"></i> Compétences acquises pendant le stage</h4>
+            <div class="exp-tags">
+              <span class="exp-tag exp-tag--accent">Administration Linux</span>
+              <span class="exp-tag exp-tag--accent">Docker &amp; conteneurisation</span>
+              <span class="exp-tag exp-tag--accent">Réseau &amp; VLAN</span>
+              <span class="exp-tag exp-tag--accent">GLPI</span>
+              <span class="exp-tag exp-tag--accent">Sécurité (VPN, sensibilisation)</span>
+              <span class="exp-tag exp-tag--accent">Scripting Python</span>
+              <span class="exp-tag exp-tag--accent">Documentation technique</span>
+              <span class="exp-tag exp-tag--accent">Autonomie</span>
+            </div>
+          </div>
+
+          <!-- BILAN -->
+          <div class="exp-block exp-block--bilan">
+            <h4><i class="fa-solid fa-quote-left"></i> Bilan</h4>
+            <p>
+              <!-- TODO Ayoub : à personnaliser si besoin, c'est une proposition basée sur ton carnet de bord -->
+              Ce stage de 5 semaines m'a permis de passer de la théorie à la pratique : au-delà du
+              support quotidien et de la gestion du parc, j'ai pu monter de A à Z une infrastructure
+              HomeLab et être force de proposition sur des projets personnels (scraping, documentation,
+              certifications). J'en retiens surtout la confiance donnée par mes tuteurs et la richesse
+              humaine de mes interventions, notamment auprès du personnel de l'EHPAD. C'est pour
+              continuer à approfondir mes compétences en administration système, réseau et sécurité,
+              au sein d'une équipe qui m'a fait confiance dès ma 1ʳᵉ année, que je souhaite revenir
+              dans cette même DSI pour ma 2ᵉ année de BTS SIO.
+            </p>
+          </div>
+
+        </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── FOOTER ───────────────────────────────────────── -->
+  <footer>
+    <div class="container footer__inner">
+      <p class="footer__name">Ayoub Houraoui</p>
+      <p class="footer__sub">BTS SIO · SISR · Caen — <span id="footerYear"></span></p>
+      <div class="footer__socials">
+        <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/ayoubhry/portfolio"     target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="mailto:ayoub.houraoui.contact@gmail.com"   aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── UI FIXE (audio + assistant) ─────────────────── -->
+  <button id="audioControl" class="audio-toggle" aria-label="Activer/Désactiver le son">
+    <i class="fa-solid fa-volume-xmark" id="audioIcon"></i>
+  </button>
+
+  <audio id="bgMusic" src="assets/audio/background.mp3" loop></audio>
+
+  <!-- Bulle de dialogue (apparaît au clic sur l'assistant) -->
+  <div id="speechBubble" class="speech-bubble speech-bubble--hidden" aria-live="polite">
+    <p id="speechText"></p>
+  </div>
+
+  <!-- Assistant GIF cliquable -->
+  <button class="assistant" id="assistant" aria-label="Cliquer pour interagir">
+    <img src="assets/img/assistant.gif" alt="Assistant animé" draggable="false" />
+  </button>
+
+  <!-- ── TAG MODAL ──────────────────────────────────────── -->
+  <div id="tagModal" class="tag-modal" role="dialog" aria-modal="true" aria-labelledby="tagModalTitle" aria-hidden="true">
+    <div class="tag-modal__backdrop"></div>
+    <div class="tag-modal__panel">
+      <button class="tag-modal__close" id="tagModalClose" aria-label="Fermer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="tag-modal__icon-wrap" id="tagModalIconWrap">
+        <i id="tagModalIcon" class="fa-solid fa-circle-info"></i>
+      </div>
+      <h3 class="tag-modal__title" id="tagModalTitle">Titre</h3>
+      <p class="tag-modal__desc" id="tagModalDesc">Description</p>
+      <a id="tagModalBtn" href="#" target="_blank" rel="noopener" class="btn btn--primary tag-modal__cta">
+        <i class="fa-brands fa-github"></i> Voir le dépôt
+      </a>
+    </div>
+  </div>
+
+  <!-- ── SCRIPTS ──────────────────────────────────────── -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>

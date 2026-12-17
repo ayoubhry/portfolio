@@ -144,15 +144,17 @@
   const navLinks  = document.querySelectorAll('.nav__link');
   const burgerBtn = document.getElementById('burgerBtn');
   const navMenu   = document.getElementById('navLinks');
-  const sections  = document.querySelectorAll('main section[id]');
+
+  const page = document.body.dataset.page || 'home';
 
   function highlightActiveLink() {
-    let current = '';
-    sections.forEach(sec => {
-      if (window.scrollY >= sec.offsetTop - 120) current = sec.getAttribute('id');
-    });
+    let current = page;
+    if (page === 'home') {
+      const contact = document.getElementById('contact');
+      if (contact && window.scrollY >= contact.offsetTop - 200) current = 'contact';
+    }
     navLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      link.classList.toggle('active', link.dataset.page === current);
     });
   }
 
@@ -511,9 +513,27 @@
      Musique de fond : premier clic sur la page → lecture
   ──────────────────────────────────────────────────────── */
   if (audio) {
+    /* Continuité entre les pages : état + position de la musique gardés pour la session */
+    const saved     = sessionStorage.getItem('bgMusic');            // 'on' | 'off' | null
+    const savedTime = parseFloat(sessionStorage.getItem('bgMusicTime') || '0');
+    const setIcon   = on => { audioIcon.className = on ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'; };
+
+    audio.addEventListener('loadedmetadata', () => {
+      if (savedTime > 0 && savedTime < audio.duration) audio.currentTime = savedTime;
+    }, { once: true });
+
+    window.addEventListener('pagehide', () => {
+      sessionStorage.setItem('bgMusicTime', String(audio.currentTime));
+    });
+
+    if (saved === 'on') {
+      audio.play().then(() => setIcon(true)).catch(() => {}); // si bloqué, le 1er clic relance
+    }
+
     document.addEventListener('click', () => {
+      if (sessionStorage.getItem('bgMusic') === 'off' || !audio.paused) return;
       audio.play()
-        .then(() => { audioIcon.className = 'fa-solid fa-volume-high'; })
+        .then(() => { setIcon(true); sessionStorage.setItem('bgMusic', 'on'); })
         .catch(() => {});
     }, { once: true });
 
@@ -521,10 +541,12 @@
       e.stopPropagation();
       if (audio.paused) {
         audio.play();
-        audioIcon.className = 'fa-solid fa-volume-high';
+        setIcon(true);
+        sessionStorage.setItem('bgMusic', 'on');
       } else {
         audio.pause();
-        audioIcon.className = 'fa-solid fa-volume-xmark';
+        setIcon(false);
+        sessionStorage.setItem('bgMusic', 'off');
       }
     });
   }

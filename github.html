@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mes dépôts GitHub : scripts, automatisation, infrastructure et développement." />
+  <meta name="author" content="Ayoub Houraoui" />
+  <title>GitHub | Ayoub HOURAOUI</title>
+
+  <!-- Open Graph / LinkedIn -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://ayoubhry.github.io/portfolio/github.html" />
+  <meta property="og:title"       content="GitHub | Ayoub HOURAOUI" />
+  <meta property="og:description" content="Mes dépôts GitHub : scripts, automatisation, infrastructure et développement." />
+  <meta property="og:image"       content="https://ayoubhry.github.io/portfolio/assets/img/portfolio.jpeg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700;12..96,800&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;1,6..12,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="github">
+
+  <!-- ── NAVBAR ──────────────────────────────────────── -->
+  <header id="navbar">
+    <nav class="nav container">
+      <a href="index.html" class="nav__logo">Ayoub HOURAOUI<span>.</span></a>
+
+      <ul class="nav__links" id="navLinks">
+        <li><a href="index.html"          class="nav__link" data-page="home">Accueil</a></li>
+        <li><a href="experience.html"     class="nav__link" data-page="experience">Expérience</a></li>
+        <li><a href="projets.html"        class="nav__link" data-page="projets">Projets</a></li>
+        <li><a href="github.html"         class="nav__link" data-page="github">GitHub</a></li>
+        <li><a href="certifications.html" class="nav__link" data-page="certifications">Certifications</a></li>
+        <li><a href="index.html#contact"  class="nav__link" data-page="contact">Contact</a></li>
+        
+        <li>
+          <button class="theme-toggle" id="themeToggle" aria-label="Changer le thème">
+            <i class="fa-solid fa-sun"  id="iconSun"></i>
+            <i class="fa-solid fa-moon" id="iconMoon"></i>
+          </button>
+        </li>
+        <li>
+          <a href="assets/cv/CV_Houraoui.pdf" download class="btn btn--sm btn--primary">
+            <i class="fa-solid fa-download"></i> CV
+          </a>
+        </li>
+        <!-- Liens sociaux — visibles uniquement dans le menu mobile -->
+        <li class="nav__social-row" aria-label="Liens sociaux">
+          <a href="mailto:ayoub.houraoui.contact@gmail.com" class="nav__social-link" aria-label="Email">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" class="nav__social-link" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+          <a href="https://github.com/ayoubhry/portfolio" target="_blank" rel="noopener" class="nav__social-link" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav__right-mobile">
+        <button class="theme-toggle" id="themeToggleMobile" aria-label="Changer le thème">
+          <i class="fa-solid fa-sun"></i>
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="nav__burger" id="burgerBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ── SIDEBAR FLOTTANTE ───────────────────────────── -->
+  <aside class="social-sidebar" id="socialSidebar" aria-label="Liens sociaux">
+    <a href="mailto:ayoub.houraoui.contact@gmail.com" class="social-sidebar__item">
+      <span class="social-sidebar__icon"><i class="fa-solid fa-envelope"></i></span>
+      <span class="social-sidebar__label">Email</span>
+    </a>
+    <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" class="social-sidebar__item">
+      <span class="social-sidebar__icon"><i class="fa-brands fa-linkedin"></i></span>
+      <span class="social-sidebar__label">LinkedIn</span>
+    </a>
+    <a href="https://github.com/ayoubhry/portfolio" target="_blank" rel="noopener" class="social-sidebar__item">
+      <span class="social-sidebar__icon"><i class="fa-brands fa-github"></i></span>
+      <span class="social-sidebar__label">GitHub</span>
+    </a>
+    <button class="social-sidebar__toggle" id="socialSidebarToggle" aria-label="Réduire les raccourcis" aria-expanded="true">
+      <i class="fa-solid fa-chevron-up"></i>
+    </button>
+  </aside>
+
+  <main class="page">
+
+    <!-- ── GITHUB ───────────────────────────────────────── -->
+    <section id="github">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <p class="section-label">GitHub</p>
+          <h2 class="section-title">Mes projets GitHub</h2>
+          <p class="section-desc">Mes dépôts publics, synchronisés en direct depuis mon compte GitHub.</p>
+        </div>
+
+        <div class="gh-profile" data-animate>
+          <img class="gh-profile__avatar" id="ghAvatar" src="https://github.com/ayoubhry.png?size=160" alt="Avatar GitHub ayoubhry" width="80" height="80" />
+          <div class="gh-profile__info">
+            <h3>@ayoubhry</h3>
+            <p id="ghBio">Scripts, automatisation, infrastructure &amp; développement.</p>
+          </div>
+          <div class="gh-stats" aria-live="polite">
+            <div class="gh-stat"><strong id="ghCountRepos">–</strong><span>Dépôts</span></div>
+            <div class="gh-stat"><strong id="ghCountStars">–</strong><span>Étoiles</span></div>
+            <div class="gh-stat"><strong id="ghCountFollowers">–</strong><span>Followers</span></div>
+          </div>
+          <a href="https://github.com/ayoubhry" target="_blank" rel="noopener" class="btn btn--primary">
+            <i class="fa-brands fa-github"></i> Voir le profil
+          </a>
+        </div>
+
+        <div class="gh-toolbar" data-animate>
+          <label class="gh-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="ghSearch" placeholder="Rechercher un dépôt…" aria-label="Rechercher un dépôt" />
+          </label>
+          <select id="ghSort" class="gh-select" aria-label="Trier les dépôts">
+            <option value="updated">Récemment mis à jour</option>
+            <option value="stars">Plus d'étoiles</option>
+            <option value="name">Nom (A → Z)</option>
+          </select>
+          <label class="gh-check"><input type="checkbox" id="ghForks" /> Inclure les forks</label>
+        </div>
+        <div class="gh-filters" id="ghFilters" aria-label="Filtrer par langage"></div>
+
+        <div class="gh-grid" id="ghGrid" aria-live="polite">
+          <div class="gh-card gh-card--skeleton"></div>
+          <div class="gh-card gh-card--skeleton"></div>
+          <div class="gh-card gh-card--skeleton"></div>
+        </div>
+        <p class="gh-empty" id="ghEmpty" hidden>Aucun dépôt ne correspond à votre recherche.</p>
+        <p class="gh-error" id="ghError" hidden>
+          Impossible de charger les dépôts pour le moment (limite de l'API GitHub ou hors-ligne).
+          <a href="https://github.com/ayoubhry?tab=repositories" target="_blank" rel="noopener">Voir directement sur GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </p>
+        <noscript><p class="gh-error">JavaScript est nécessaire pour afficher les dépôts. <a href="https://github.com/ayoubhry?tab=repositories">Voir sur GitHub</a></p></noscript>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ───────────────────────────────────────── -->
+  <footer>
+    <div class="container footer__inner">
+      <p class="footer__name">Ayoub Houraoui</p>
+      <p class="footer__sub">BTS SIO · SISR · Caen — <span id="footerYear"></span></p>
+      <div class="footer__socials">
+        <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/ayoubhry/portfolio"     target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="mailto:ayoub.houraoui.contact@gmail.com"   aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── UI FIXE (audio + assistant) ─────────────────── -->
+  <button id="audioControl" class="audio-toggle" aria-label="Activer/Désactiver le son">
+    <i class="fa-solid fa-volume-xmark" id="audioIcon"></i>
+  </button>
+
+  <audio id="bgMusic" src="assets/audio/background.mp3" loop></audio>
+
+  <!-- Bulle de dialogue (apparaît au clic sur l'assistant) -->
+  <div id="speechBubble" class="speech-bubble speech-bubble--hidden" aria-live="polite">
+    <p id="speechText"></p>
+  </div>
+
+  <!-- Assistant GIF cliquable -->
+  <button class="assistant" id="assistant" aria-label="Cliquer pour interagir">
+    <img src="assets/img/assistant.gif" alt="Assistant animé" draggable="false" />
+  </button>
+
+  <!-- ── TAG MODAL ──────────────────────────────────────── -->
+  <div id="tagModal" class="tag-modal" role="dialog" aria-modal="true" aria-labelledby="tagModalTitle" aria-hidden="true">
+    <div class="tag-modal__backdrop"></div>
+    <div class="tag-modal__panel">
+      <button class="tag-modal__close" id="tagModalClose" aria-label="Fermer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="tag-modal__icon-wrap" id="tagModalIconWrap">
+        <i id="tagModalIcon" class="fa-solid fa-circle-info"></i>
+      </div>
+      <h3 class="tag-modal__title" id="tagModalTitle">Titre</h3>
+      <p class="tag-modal__desc" id="tagModalDesc">Description</p>
+      <a id="tagModalBtn" href="#" target="_blank" rel="noopener" class="btn btn--primary tag-modal__cta">
+        <i class="fa-brands fa-github"></i> Voir le dépôt
+      </a>
+    </div>
+  </div>
+
+  <!-- ── SCRIPTS ──────────────────────────────────────── -->
+  <script src="js/main.js"></script>
+  <script src="js/github.js"></script>
+
+</body>
+</html>
