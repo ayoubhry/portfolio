@@ -1,110 +1,70 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certifications | Ayoub HOURAOUI</title>
   <meta name="description" content="Diplômes, certifications et badges Cisco, NVIDIA et autres d'Ayoub Houraoui." />
   <meta name="author" content="Ayoub Houraoui" />
-  <title>Certifications | Ayoub HOURAOUI</title>
-
-  <!-- Open Graph / LinkedIn -->
-  <meta property="og:type"        content="website" />
-  <meta property="og:url"         content="https://ayoubhry.github.io/portfolio/certifications.html" />
-  <meta property="og:title"       content="Certifications | Ayoub HOURAOUI" />
+  <meta name="theme-color" content="#070b15" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ayoubhry.github.io/portfolio/certifications.html" />
+  <meta property="og:title" content="Certifications | Ayoub HOURAOUI" />
   <meta property="og:description" content="Diplômes, certifications et badges Cisco, NVIDIA et autres d'Ayoub Houraoui." />
-  <meta property="og:image"       content="https://ayoubhry.github.io/portfolio/assets/img/portfolio.jpeg" />
-
-  <!-- Fonts -->
+  <meta property="og:image" content="https://ayoubhry.github.io/portfolio/assets/img/portfolio.jpeg" />
+  <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js')})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700;12..96,800&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;1,6..12,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <noscript><style>.js [data-animate]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body data-page="certifications">
+  <a href="#main" class="skip-link">Aller au contenu</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="bg-fx" aria-hidden="true"><div class="bg-fx__grid"></div></div>
 
-  <!-- ── NAVBAR ──────────────────────────────────────── -->
   <header id="navbar">
-    <nav class="nav container">
-      <a href="index.html" class="nav__logo">Ayoub HOURAOUI<span>.</span></a>
-
-      <ul class="nav__links" id="navLinks">
-        <li><a href="index.html"          class="nav__link" data-page="home">Accueil</a></li>
-        <li><a href="experience.html"     class="nav__link" data-page="experience">Expérience</a></li>
-        <li><a href="projets.html"        class="nav__link" data-page="projets">Projets</a></li>
-        <li><a href="github.html"         class="nav__link" data-page="github">GitHub</a></li>
-        <li><a href="certifications.html" class="nav__link" data-page="certifications">Certifications</a></li>
-        <li><a href="index.html#contact"  class="nav__link" data-page="contact">Contact</a></li>
-        
-        <li>
-          <button class="theme-toggle" id="themeToggle" aria-label="Changer le thème">
-            <i class="fa-solid fa-sun"  id="iconSun"></i>
-            <i class="fa-solid fa-moon" id="iconMoon"></i>
-          </button>
-        </li>
-        <li>
-          <a href="assets/cv/CV_Houraoui.pdf" download class="btn btn--sm btn--primary">
-            <i class="fa-solid fa-download"></i> CV
-          </a>
-        </li>
-        <!-- Liens sociaux — visibles uniquement dans le menu mobile -->
-        <li class="nav__social-row" aria-label="Liens sociaux">
-          <a href="mailto:ayoub.houraoui.contact@gmail.com" class="nav__social-link" aria-label="Email">
-            <i class="fa-solid fa-envelope"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" class="nav__social-link" aria-label="LinkedIn">
-            <i class="fa-brands fa-linkedin"></i>
-          </a>
-          <a href="https://github.com/ayoubhry/portfolio" target="_blank" rel="noopener" class="nav__social-link" aria-label="GitHub">
-            <i class="fa-brands fa-github"></i>
-          </a>
-        </li>
-      </ul>
-
-      <div class="nav__right-mobile">
-        <button class="theme-toggle" id="themeToggleMobile" aria-label="Changer le thème">
-          <i class="fa-solid fa-sun"></i>
-          <i class="fa-solid fa-moon"></i>
-        </button>
-        <button class="nav__burger" id="burgerBtn" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </button>
+    <nav class="nav" aria-label="Navigation principale">
+      <ul class="nav__links" id="navLinks"><li><a href="index.html" class="nav__link" data-page="home">Accueil</a></li><li><a href="experience.html" class="nav__link" data-page="experience">Expérience</a></li><li><a href="projets.html" class="nav__link" data-page="projets">Projets</a></li><li><a href="github.html" class="nav__link" data-page="github">GitHub</a></li><li><a href="certifications.html" class="nav__link" data-page="certifications">Certifications</a></li><li><a href="index.html#contact" class="nav__link" data-page="contact">Contact</a></li></ul>
+      <div class="nav__tools">
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Changer le thème"><i class="fa-solid fa-sun" id="iconSun"></i><i class="fa-solid fa-moon" id="iconMoon"></i></button>
+        <a href="assets/cv/CV_Houraoui.pdf" download class="btn btn--sm btn--primary"><i class="fa-solid fa-download"></i> CV</a>
+        <button class="nav__burger" id="burgerBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
       </div>
     </nav>
   </header>
 
-  <!-- ── SIDEBAR FLOTTANTE ───────────────────────────── -->
-  <aside class="social-sidebar" id="socialSidebar" aria-label="Liens sociaux">
-    <a href="mailto:ayoub.houraoui.contact@gmail.com" class="social-sidebar__item">
-      <span class="social-sidebar__icon"><i class="fa-solid fa-envelope"></i></span>
-      <span class="social-sidebar__label">Email</span>
-    </a>
-    <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" class="social-sidebar__item">
-      <span class="social-sidebar__icon"><i class="fa-brands fa-linkedin"></i></span>
-      <span class="social-sidebar__label">LinkedIn</span>
-    </a>
-    <a href="https://github.com/ayoubhry/portfolio" target="_blank" rel="noopener" class="social-sidebar__item">
-      <span class="social-sidebar__icon"><i class="fa-brands fa-github"></i></span>
-      <span class="social-sidebar__label">GitHub</span>
-    </a>
-    <button class="social-sidebar__toggle" id="socialSidebarToggle" aria-label="Réduire les raccourcis" aria-expanded="true">
-      <i class="fa-solid fa-chevron-up"></i>
-    </button>
-  </aside>
+  <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Palette de commandes" aria-hidden="true">
+    <div class="cmdk__backdrop"></div>
+    <div class="cmdk__panel">
+      <div class="cmdk__input-wrap"><i class="fa-solid fa-magnifying-glass"></i><input class="cmdk__input" id="cmdkInput" type="text" placeholder="Aller à une page, une action…" autocomplete="off" aria-label="Rechercher" /><kbd>Échap</kbd></div>
+      <div class="cmdk__list" id="cmdkList"></div>
+      <div class="cmdk__foot"><span><kbd>↑</kbd> <kbd>↓</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span><span><kbd>/</kbd> ouvrir partout</span></div>
+    </div>
+  </div>
 
-  <main class="page">
+  <main id="main">
+    <header class="page-hero">
+      <div class="container" data-animate>
+        <div class="crumbs"><a href="index.html">accueil</a><span>/</span><span>certifications</span></div>
+        <h1>Diplômes, <span class="grad-text">certifications</span> &amp; badges</h1>
+        <p>13 certifications et 5 badges Cisco, NVIDIA et autres, en plus de mon parcours scolaire.</p>
+      </div>
+    </header>
 
     <section id="certifications">
       <div class="container">
-        <div class="section-header" data-animate>
-          <p class="section-label">Certifications</p>
-          <h2 class="section-title">Diplômes &amp; Certifications</h2>
-        </div>
-
+        <nav class="certs-nav" aria-label="Sections" data-animate>
+          <a href="#diplomes"><i class="fa-solid fa-graduation-cap"></i>Diplômes</a>
+          <a href="#certifications-list"><i class="fa-solid fa-certificate"></i>Certifications (13)</a>
+          <a href="#badges"><i class="fa-solid fa-award"></i>Badges (5)</a>
+        </nav>
         <!-- ════════════════════════════════════
              CATÉGORIE 1 — DIPLÔMES
         ═══════════════════════════════════════ -->
-        <div class="certs-category" data-animate>
+        <div class="certs-category" id="diplomes" data-animate>
           <h3 class="certs-category__title">
             <span class="certs-category__icon certs-category__icon--blue"><i class="fa-solid fa-graduation-cap"></i></span>
             Diplômes
@@ -143,7 +103,7 @@
         <!-- ════════════════════════════════════
              CATÉGORIE 2 — CERTIFICATIONS (Hack, Cisco + NVIDIA)
         ═══════════════════════════════════════ -->
-        <div class="certs-category" data-animate>
+        <div class="certs-category" id="certifications-list" data-animate>
           <h3 class="certs-category__title">
             <span class="certs-category__icon certs-category__icon--green"><i class="fa-solid fa-certificate"></i></span>
             Certifications
@@ -398,7 +358,7 @@
         <!-- ════════════════════════════════════
              CATÉGORIE 3 — BADGES (Carrousel)
         ═══════════════════════════════════════ -->
-        <div class="certs-category" data-animate>
+        <div class="certs-category" id="badges" data-animate>
           <h3 class="certs-category__title">
             <span class="certs-category__icon certs-category__icon--cisco"><i class="fa-solid fa-medal"></i></span>
             Badges
@@ -535,60 +495,56 @@
 
       </div>
     </section>
-
-        <!-- ── CONTACT ──────────────────────────────────────── -->
-
   </main>
 
-  <!-- ── FOOTER ───────────────────────────────────────── -->
   <footer>
-    <div class="container footer__inner">
-      <p class="footer__name">Ayoub Houraoui</p>
-      <p class="footer__sub">BTS SIO · SISR · Caen — <span id="footerYear"></span></p>
-      <div class="footer__socials">
-        <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="https://github.com/ayoubhry/portfolio"     target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="mailto:ayoub.houraoui.contact@gmail.com"   aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__name">Ayoub Houraoui</p>
+          <p class="footer__sub">Étudiant en BTS SIO option SISR à Caen — infrastructure, réseaux et cybersécurité.</p>
+          <div class="footer__socials">
+            <a class="icon-btn" href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a class="icon-btn" href="https://github.com/ayoubhry" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a class="icon-btn" href="mailto:ayoub.houraoui.contact@gmail.com" aria-label="E-mail"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+        <div><h4>Navigation</h4><ul>
+          <li><a href="index.html">Accueil</a></li><li><a href="experience.html">Expérience</a></li><li><a href="projets.html">Projets</a></li><li><a href="github.html">GitHub</a></li><li><a href="certifications.html">Certifications</a></li>
+        </ul></div>
+        <div><h4>Ressources</h4><ul>
+          <li><a href="assets/cv/CV_Houraoui.pdf" download>Télécharger mon CV</a></li>
+          <li><a href="https://ayoubhry.github.io/docs" target="_blank" rel="noopener">Documentation technique</a></li>
+          <li><a href="index.html#contact">Me contacter</a></li>
+        </ul></div>
       </div>
+      <div class="footer__bottom"><span>© <span id="footerYear"></span> Ayoub Houraoui · BTS SIO SISR · Caen</span><a href="#main">Haut de page ↑</a></div>
     </div>
   </footer>
 
-  <!-- ── UI FIXE (audio + assistant) ─────────────────── -->
-  <button id="audioControl" class="audio-toggle" aria-label="Activer/Désactiver le son">
-    <i class="fa-solid fa-volume-xmark" id="audioIcon"></i>
-  </button>
+  <nav class="side-rail" aria-label="Liens rapides">
+    <a class="side-rail__btn" href="mailto:ayoub.houraoui.contact@gmail.com" aria-label="E-mail"><i class="fa-solid fa-envelope"></i><span>Email</span></a>
+    <a class="side-rail__btn" href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i><span>LinkedIn</span></a>
+    <a class="side-rail__btn" href="https://github.com/ayoubhry" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i><span>GitHub</span></a>
+    <button type="button" class="side-rail__btn side-rail__btn--top" id="toTop" aria-label="Haut de page"><i class="fa-solid fa-chevron-up"></i></button>
+  </nav>
 
-  <audio id="bgMusic" src="assets/audio/background.mp3" loop></audio>
-
-  <!-- Bulle de dialogue (apparaît au clic sur l'assistant) -->
-  <div id="speechBubble" class="speech-bubble speech-bubble--hidden" aria-live="polite">
-    <p id="speechText"></p>
-  </div>
-
-  <!-- Assistant GIF cliquable -->
-  <button class="assistant" id="assistant" aria-label="Cliquer pour interagir">
-    <img src="assets/img/assistant.gif" alt="Assistant animé" draggable="false" />
-  </button>
-
-  <!-- ── TAG MODAL ──────────────────────────────────────── -->
-  <div id="tagModal" class="tag-modal" role="dialog" aria-modal="true" aria-labelledby="tagModalTitle" aria-hidden="true">
-    <div class="tag-modal__backdrop"></div>
-    <div class="tag-modal__panel">
-      <button class="tag-modal__close" id="tagModalClose" aria-label="Fermer">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <div class="tag-modal__icon-wrap" id="tagModalIconWrap">
-        <i id="tagModalIcon" class="fa-solid fa-circle-info"></i>
+  <div class="lock-panel" id="lockPanel" role="dialog" aria-label="Accès protégé" aria-hidden="true">
+    <form id="lockForm" autocomplete="off" novalidate>
+      <label for="lockInput"><i class="fa-solid fa-lock"></i> Entrer le code</label>
+      <div class="lock-panel__row">
+        <input id="lockInput" type="password" inputmode="text" placeholder="Code d'accès" aria-describedby="lockMsg" />
+        <button type="submit" class="lock-panel__ok" aria-label="Valider"><i class="fa-solid fa-arrow-right"></i></button>
       </div>
-      <h3 class="tag-modal__title" id="tagModalTitle">Titre</h3>
-      <p class="tag-modal__desc" id="tagModalDesc">Description</p>
-      <a id="tagModalBtn" href="#" target="_blank" rel="noopener" class="btn btn--primary tag-modal__cta">
-        <i class="fa-brands fa-github"></i> Voir le dépôt
-      </a>
-    </div>
+      <p class="lock-panel__msg" id="lockMsg" role="status"></p>
+    </form>
   </div>
+  <button type="button" id="lockBtn" class="audio-toggle lock-toggle" aria-label="Accès protégé" aria-expanded="false" aria-controls="lockPanel"><i class="fa-solid fa-lock" id="lockIcon"></i></button>
+  <button id="audioControl" class="audio-toggle" aria-label="Activer/Désactiver le son"><i class="fa-solid fa-volume-xmark" id="audioIcon"></i></button>
+  <audio id="bgMusic" src="assets/audio/background.mp3" loop></audio>
+  <div id="speechBubble" class="speech-bubble speech-bubble--hidden" aria-live="polite"><p id="speechText"></p></div>
+  <button class="assistant" id="assistant" aria-label="Cliquer pour interagir"><img src="assets/img/assistant.gif" alt="Assistant animé" draggable="false" /></button>
 
-  <!-- ── SCRIPTS ──────────────────────────────────────── -->
   <script src="js/main.js"></script>
 
 </body>

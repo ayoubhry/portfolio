@@ -1,156 +1,79 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio d'Ayoub Houraoui – BTS SIO SISR, Infrastructure, Réseaux & Cybersécurité. Caen. Découvrez mes projets d'automatisation et système." />
-  <meta name="author" content="Ayoub Houraoui" />
   <title>Ayoub HOURAOUI | Portfolio</title>
-
-  <!-- Open Graph / LinkedIn -->
-  <meta property="og:type"        content="website" />
-  <meta property="og:url"         content="https://ayoubhry.github.io/portfolio/" />
-  <meta property="og:title"       content="Ayoub HOURAOUI | Portfolio" />
-  <meta property="og:description" content="Étudiant en BTS SIO SISR. Découvrez mes projets en infrastructure, réseaux, conteneurisation Docker et cybersécurité." />
-  <meta property="og:image"       content="https://ayoubhry.github.io/portfolio/assets/img/portfolio.jpeg" />
-
-  <!-- Fonts -->
+  <meta name="description" content="Portfolio d'Ayoub Houraoui – BTS SIO SISR, infrastructure, réseaux et cybersécurité. Caen. Projets, certifications et dépôts GitHub." />
+  <meta name="author" content="Ayoub Houraoui" />
+  <meta name="theme-color" content="#070b15" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ayoubhry.github.io/portfolio/" />
+  <meta property="og:title" content="Ayoub HOURAOUI | Portfolio" />
+  <meta property="og:description" content="Portfolio d'Ayoub Houraoui – BTS SIO SISR, infrastructure, réseaux et cybersécurité. Caen. Projets, certifications et dépôts GitHub." />
+  <meta property="og:image" content="https://ayoubhry.github.io/portfolio/assets/img/portfolio.jpeg" />
+  <script>(function(){try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js')})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700;12..96,800&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;1,6..12,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <noscript><style>.js [data-animate]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body data-page="home">
+  <a href="#main" class="skip-link">Aller au contenu</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="bg-fx" aria-hidden="true"><div class="bg-fx__grid"></div></div>
 
-  <!-- ── NAVBAR ──────────────────────────────────────── -->
   <header id="navbar">
-    <nav class="nav container">
-      <a href="index.html" class="nav__logo">Ayoub HOURAOUI<span>.</span></a>
-
-      <ul class="nav__links" id="navLinks">
-        <li><a href="index.html"          class="nav__link" data-page="home">Accueil</a></li>
-        <li><a href="experience.html"     class="nav__link" data-page="experience">Expérience</a></li>
-        <li><a href="projets.html"        class="nav__link" data-page="projets">Projets</a></li>
-        <li><a href="github.html"         class="nav__link" data-page="github">GitHub</a></li>
-        <li><a href="certifications.html" class="nav__link" data-page="certifications">Certifications</a></li>
-        <li><a href="index.html#contact"  class="nav__link" data-page="contact">Contact</a></li>
-        
-        <li>
-          <button class="theme-toggle" id="themeToggle" aria-label="Changer le thème">
-            <i class="fa-solid fa-sun"  id="iconSun"></i>
-            <i class="fa-solid fa-moon" id="iconMoon"></i>
-          </button>
-        </li>
-        <li>
-          <a href="assets/cv/CV_Houraoui.pdf" download class="btn btn--sm btn--primary">
-            <i class="fa-solid fa-download"></i> CV
-          </a>
-        </li>
-        <!-- Liens sociaux — visibles uniquement dans le menu mobile -->
-        <li class="nav__social-row" aria-label="Liens sociaux">
-          <a href="mailto:ayoub.houraoui.contact@gmail.com" class="nav__social-link" aria-label="Email">
-            <i class="fa-solid fa-envelope"></i>
-          </a>
-          <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" class="nav__social-link" aria-label="LinkedIn">
-            <i class="fa-brands fa-linkedin"></i>
-          </a>
-          <a href="https://github.com/ayoubhry/portfolio" target="_blank" rel="noopener" class="nav__social-link" aria-label="GitHub">
-            <i class="fa-brands fa-github"></i>
-          </a>
-        </li>
-      </ul>
-
-      <div class="nav__right-mobile">
-        <button class="theme-toggle" id="themeToggleMobile" aria-label="Changer le thème">
-          <i class="fa-solid fa-sun"></i>
-          <i class="fa-solid fa-moon"></i>
-        </button>
-        <button class="nav__burger" id="burgerBtn" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </button>
+    <nav class="nav" aria-label="Navigation principale">
+      <ul class="nav__links" id="navLinks"><li><a href="index.html" class="nav__link" data-page="home">Accueil</a></li><li><a href="experience.html" class="nav__link" data-page="experience">Expérience</a></li><li><a href="projets.html" class="nav__link" data-page="projets">Projets</a></li><li><a href="github.html" class="nav__link" data-page="github">GitHub</a></li><li><a href="certifications.html" class="nav__link" data-page="certifications">Certifications</a></li><li><a href="index.html#contact" class="nav__link" data-page="contact">Contact</a></li></ul>
+      <div class="nav__tools">
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Changer le thème"><i class="fa-solid fa-sun" id="iconSun"></i><i class="fa-solid fa-moon" id="iconMoon"></i></button>
+        <a href="assets/cv/CV_Houraoui.pdf" download class="btn btn--sm btn--primary"><i class="fa-solid fa-download"></i> CV</a>
+        <button class="nav__burger" id="burgerBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
       </div>
     </nav>
   </header>
 
-  <!-- ── SIDEBAR FLOTTANTE ───────────────────────────── -->
-  <aside class="social-sidebar" id="socialSidebar" aria-label="Liens sociaux">
-    <a href="mailto:ayoub.houraoui.contact@gmail.com" class="social-sidebar__item">
-      <span class="social-sidebar__icon"><i class="fa-solid fa-envelope"></i></span>
-      <span class="social-sidebar__label">Email</span>
-    </a>
-    <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" class="social-sidebar__item">
-      <span class="social-sidebar__icon"><i class="fa-brands fa-linkedin"></i></span>
-      <span class="social-sidebar__label">LinkedIn</span>
-    </a>
-    <a href="https://github.com/ayoubhry/portfolio" target="_blank" rel="noopener" class="social-sidebar__item">
-      <span class="social-sidebar__icon"><i class="fa-brands fa-github"></i></span>
-      <span class="social-sidebar__label">GitHub</span>
-    </a>
-    <button class="social-sidebar__toggle" id="socialSidebarToggle" aria-label="Réduire les raccourcis" aria-expanded="true">
-      <i class="fa-solid fa-chevron-up"></i>
-    </button>
-  </aside>
+  <div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Palette de commandes" aria-hidden="true">
+    <div class="cmdk__backdrop"></div>
+    <div class="cmdk__panel">
+      <div class="cmdk__input-wrap"><i class="fa-solid fa-magnifying-glass"></i><input class="cmdk__input" id="cmdkInput" type="text" placeholder="Aller à une page, une action…" autocomplete="off" aria-label="Rechercher" /><kbd>Échap</kbd></div>
+      <div class="cmdk__list" id="cmdkList"></div>
+      <div class="cmdk__foot"><span><kbd>↑</kbd> <kbd>↓</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span><span><kbd>/</kbd> ouvrir partout</span></div>
+    </div>
+  </div>
 
-  <main>
+  <main id="main">
 
     <section id="hero">
-      <div class="hero__bg-grid"></div>
       <div class="container hero__inner">
-
         <div class="hero__content" data-animate>
-          <div class="hero__badge">
-            <span class="hero__badge-dot"></span>
-            Étudiant en 2e année de BTS SIO – option SISR
-          </div>
-          <h1 class="hero__title">
-            Infrastructure,<br />
-            <em>Réseaux</em> &amp;<br />
-            Cybersécurité.
-          </h1>
-          <p class="hero__desc">
-            <strong>Systèmes · Réseaux · Infrastructure · Cybersécurité</strong><br />
-            Formé au lycée Jean Rostand à Caen, passionné par l'administration
-            système, les réseaux et la sécurité informatique.
-          </p>
-          <p class="hero__stage-note">
-            <i class="fa-solid fa-calendar-days"></i>
-            Recherche d'un stage de 7 semaines, du 4 janvier au 19 février 2027
-          </p>
+          <div class="hero__badge"><span class="hero__badge-dot"></span>Étudiant en 2e année de BTS SIO – option SISR</div>
+          <h1 class="hero__title">Infrastructure,<br /><span class="grad-text">Réseaux</span> &amp;<br />Cybersécurité.</h1>
+          <p class="hero__desc"><strong>Systèmes · Réseaux · Infrastructure · Cybersécurité.</strong> Formé au lycée Jean Rostand à Caen, passionné par l'administration système, les réseaux et la sécurité informatique.</p>
           <div class="hero__cta">
-            <a href="projets.html" class="btn btn--primary btn--lg">
-              Voir mes projets <i class="fa-solid fa-arrow-right"></i>
-            </a>
-            <a href="#contact" class="btn btn--outline btn--lg">
-              Me contacter
-            </a>
+            <a href="projets.html" class="btn btn--primary btn--lg">Voir mes projets <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="github.html" class="btn btn--outline btn--lg"><i class="fa-brands fa-github"></i> Mes dépôts</a>
+            <a href="#contact" class="btn btn--ghost btn--lg">Me contacter</a>
+          </div>
+          <div class="hero__stats">
+            <div class="hero__stat"><strong data-count="13">0</strong><span>Certifications</span></div>
+            <div class="hero__stat"><strong data-count="8">0</strong><span>Projets réalisés</span></div>
+            <div class="hero__stat"><strong data-count="15" data-suffix="+">0</strong><span>Services Docker déployés</span></div>
           </div>
         </div>
 
         <div class="hero__visual" data-animate data-delay="200">
-          <div class="hero__card-wrap">
-            <div class="hero__stat-card hero__stat-card--1">
-              <i class="fa-solid fa-network-wired"></i>
-              <span>Infrastructure</span>
-            </div>
-            <div class="hero__stat-card hero__stat-card--2">
-              <i class="fa-solid fa-shield-halved"></i>
-              <span>Cybersécurité</span>
-            </div>
-            <div class="hero__stat-card hero__stat-card--3">
-              <i class="fa-brands fa-linux"></i>
-              <span>Linux & Windows</span>
-            </div>
-            <div class="hero__profile-chip">
-              <div class="hero__profile-avatar">AH</div>
-              <div>
-                <p class="hero__profile-name">Houraoui Ayoub</p>
-                <p class="hero__profile-sub">BTS SIO · Jean Rostand · Caen</p>
-              </div>
-            </div>
+          <div class="terminal" role="img" aria-label="Terminal présentant Ayoub Houraoui">
+            <div class="terminal__bar"><i></i><i></i><i></i><span>ayoub@sisr: ~</span></div>
+            <div class="terminal__body" id="terminalBody" data-certs="13"></div>
           </div>
+          <div class="float-chip float-chip--1"><i class="fa-solid fa-network-wired"></i>Infrastructure</div>
+          <div class="float-chip float-chip--2"><i class="fa-solid fa-shield-halved"></i>Cybersécurité</div>
+          <div class="float-chip float-chip--3"><i class="fa-brands fa-linux"></i>Linux &amp; Windows</div>
         </div>
-
       </div>
     </section>
 
@@ -161,72 +84,22 @@
           <h2 class="section-title">Les outils que j'utilise</h2>
           <p class="section-desc">Systèmes, réseaux, cybersécurité et développement web.</p>
         </div>
-      </div>
-
-      <!-- Rangée 1 — gauche à droite -->
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee__track marquee__track--fwd">
-          <div class="marquee__items">
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/debian/debian-original.svg"    alt="Debian"    /><span>Debian</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ubuntu/ubuntu-original.svg"    alt="Ubuntu"    /><span>Ubuntu</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg"      alt="Linux"     /><span>Linux</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg" alt="Windows" /><span>Windows</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg"    alt="Docker"    /><span>Docker</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/mysql.png"      alt="MySQL"     /><span>MySQL</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg"          alt="PHP"       /><span>PHP</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"      alt="HTML5"     /><span>HTML5</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"        alt="CSS3"      /><span>CSS3</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"          alt="Git"       /><span>Git</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"    alt="GitHub"    class="invert-light" /><span>GitHub</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/wordpress/wordpress-original.svg" alt="WordPress" /><span>WordPress</span></div>
+        <div class="bento">
+          <div class="bento__card bento__card--a spot" data-animate>
+            <div class="bento__head"><div class="bento__icon" style="background:var(--c-green-bg);color:var(--c-green)"><i class="fa-solid fa-server"></i></div><div><h3>Systèmes &amp; virtualisation</h3><p>Linux, Windows, conteneurs</p></div></div>
+            <div class="chips"><div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/debian/debian-original.svg" alt="" /><span>Debian</span></div><div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ubuntu/ubuntu-original.svg" alt="" /><span>Ubuntu</span></div><div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="" /><span>Linux</span></div><div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg" alt="" /><span>Windows</span></div><div class="logo-chip"><img src="assets/img/logos/activedirectory.png" alt="" /><span>Active Directory</span></div><div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" /><span>Docker</span></div><div class="logo-chip"><img src="assets/img/logos/proxmox.png" alt="" /><span>Proxmox</span></div><div class="logo-chip"><img src="assets/img/logos/virtualbox.png" alt="" /><span>VirtualBox</span></div><div class="logo-chip logo-chip--icon"><i class="fa-solid fa-share-nodes" style="color:#16a085"></i><span>Samba</span></div></div>
           </div>
-          <!-- Duplicate pour la boucle seamless -->
-          <div class="marquee__items" aria-hidden="true">
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/debian/debian-original.svg"    alt="" /><span>Debian</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ubuntu/ubuntu-original.svg"    alt="" /><span>Ubuntu</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg"      alt="" /><span>Linux</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows11/windows11-original.svg" alt="" /><span>Windows</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg"    alt="" /><span>Docker</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/mysql.png"      alt="" /><span>MySQL</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg"          alt="" /><span>PHP</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"      alt="" /><span>HTML5</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"        alt="" /><span>CSS3</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"          alt="" /><span>Git</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"    alt="" class="invert-light" /><span>GitHub</span></div>
-            <div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/wordpress/wordpress-original.svg" alt="" /><span>WordPress</span></div>
+          <div class="bento__card bento__card--b spot" data-animate data-delay="80">
+            <div class="bento__head"><div class="bento__icon" style="background:var(--c-red-bg);color:var(--c-red)"><i class="fa-solid fa-shield-halved"></i></div><div><h3>Réseaux &amp; cybersécurité</h3><p>Simulation, audit, tests</p></div></div>
+            <div class="chips"><div class="logo-chip logo-chip--icon"><i class="fa-solid fa-network-wired" style="color:#0070f3"></i><span>Cisco Packet Tracer</span></div><div class="logo-chip"><img src="assets/img/logos/nmap.png" alt="" /><span>NMAP</span></div><div class="logo-chip"><img src="assets/img/logos/kali.png" alt="" /><span>Kali Linux</span></div></div>
           </div>
-        </div>
-      </div>
-
-      <!-- Rangée 2 — droite à gauche -->
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee__track marquee__track--rev">
-          <div class="marquee__items">
-            <div class="logo-chip logo-chip--icon"><i class="fa-solid fa-network-wired" style="color:#0070f3"></i><span>Cisco PT</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/proxmox.png" alt="Proxmox" /><span>Proxmox</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/activedirectory.png" alt="Active Dir." /><span>Active Dir.</span></div>
-            <div class="logo-chip logo-chip--icon"><i class="fa-solid fa-database"      style="color:#3498db"></i><span>MariaDB</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/nmap.png" alt="NMAP" /><span>NMAP</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/kali.png" alt="Kali Linux" /><span>Kali Linux</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/virtualbox.png" alt="VirtualBox" /><span>VirtualBox</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/wamp.png" alt="WAMP" /><span>WAMP</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/glpi.png" alt="GLPI" /><span>GLPI</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/trello.png" alt="Trello" /><span>Trello</span></div>
-            <div class="logo-chip logo-chip--icon"><i class="fa-solid fa-share-nodes"   style="color:#16a085"></i><span>Samba</span></div>
+          <div class="bento__card bento__card--c spot" data-animate>
+            <div class="bento__head"><div class="bento__icon" style="background:var(--c-purple-bg);color:var(--c-purple)"><i class="fa-solid fa-code"></i></div><div><h3>Web &amp; bases de données</h3><p>Développement et déploiement</p></div></div>
+            <div class="chips"><div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" alt="" /><span>HTML5</span></div><div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="" /><span>CSS3</span></div><div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" alt="" /><span>PHP</span></div><div class="logo-chip"><img src="assets/img/logos/mysql.png" alt="" /><span>MySQL</span></div><div class="logo-chip logo-chip--icon"><i class="fa-solid fa-database" style="color:#3498db"></i><span>MariaDB</span></div><div class="logo-chip"><img src="assets/img/logos/wamp.png" alt="" /><span>WAMP</span></div><div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/wordpress/wordpress-original.svg" alt="" /><span>WordPress</span></div></div>
           </div>
-          <!-- Duplicate pour la boucle seamless -->
-          <div class="marquee__items" aria-hidden="true">
-            <div class="logo-chip logo-chip--icon"><i class="fa-solid fa-network-wired" style="color:#0070f3"></i><span>Cisco PT</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/proxmox.png" alt="Proxmox" /><span>Proxmox</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/activedirectory.png" alt="Active Dir." /><span>Active Dir.</span></div>
-            <div class="logo-chip logo-chip--icon"><i class="fa-solid fa-database"      style="color:#3498db"></i><span>MariaDB</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/nmap.png" alt="NMAP" /><span>NMAP</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/kali.png" alt="Kali Linux" /><span>Kali Linux</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/virtualbox.png" alt="VirtualBox" /><span>VirtualBox</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/wamp.png" alt="WAMP" /><span>WAMP</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/glpi.png" alt="GLPI" /><span>GLPI</span></div>
-            <div class="logo-chip"><img src="assets/img/logos/trello.png" alt="Trello" /><span>Trello</span></div>
-            <div class="logo-chip logo-chip--icon"><i class="fa-solid fa-share-nodes"   style="color:#16a085"></i><span>Samba</span></div>
+          <div class="bento__card bento__card--d spot" data-animate data-delay="80">
+            <div class="bento__head"><div class="bento__icon" style="background:var(--c-orange-bg);color:var(--c-orange)"><i class="fa-solid fa-screwdriver-wrench"></i></div><div><h3>Outils</h3><p>Suivi &amp; versioning</p></div></div>
+            <div class="chips"><div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="" /><span>Git</span></div><div class="logo-chip"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" alt="" class="invert-light" /><span>GitHub</span></div><div class="logo-chip"><img src="assets/img/logos/glpi.png" alt="" /><span>GLPI</span></div><div class="logo-chip"><img src="assets/img/logos/trello.png" alt="" /><span>Trello</span></div></div>
           </div>
         </div>
       </div>
@@ -235,66 +108,97 @@
     <section id="about">
       <div class="container">
         <div class="about__grid">
-
           <div class="about__content" data-animate>
             <p class="section-label">À propos</p>
             <h2 class="section-title">Qui suis-je&nbsp;?</h2>
-            <p class="about__text">
-              Je suis <strong>Ayoub Houraoui</strong>, 20 ans, étudiant en
-              <strong>BTS SIO option SISR</strong> au lycée Jean Rostand à Caen.
-              Passionné d'informatique depuis le collège, je me spécialise dans
-              l'infrastructure réseau, l'administration système et la cybersécurité.
-            </p>
-            <p class="about__text">
-              Mon stage 2026 à la <strong>DSI de la Mairie d'Hérouville-Saint-Clair</strong>
-              m'a permis d'évoluer dans un environnement professionnel réel.
-              Je suis à la recherche d'un nouveau stage ou d'une alternance.
-            </p>
+            <p class="about__text" style="margin-top:1.2rem">Je suis <strong>Ayoub Houraoui</strong>, 20 ans, étudiant en <strong>BTS SIO option SISR</strong> au lycée Jean Rostand à Caen. Passionné d'informatique depuis le collège, je me spécialise dans l'infrastructure réseau, l'administration système et la cybersécurité.</p>
+            <p class="about__text">Mon stage 2026 à la <strong>DSI de la Mairie d'Hérouville-Saint-Clair</strong> m'a permis d'évoluer dans un environnement professionnel réel.</p>
             <div class="about__info-grid">
-              <div class="about__info-item">
-                <i class="fa-solid fa-location-dot"></i>
-                <span>Caen – Alençon</span>
-              </div>
-              <div class="about__info-item">
-                <i class="fa-solid fa-graduation-cap"></i>
-                <span>BTS SIO SISR</span>
-              </div>
-              <div class="about__info-item">
-                <i class="fa-solid fa-car"></i>
-                <span>Permis B – Véhiculé</span>
-              </div>
-              <div class="about__info-item">
-                <i class="fa-solid fa-calendar"></i>
-                <span>Né le 23/01/2006</span>
-              </div>
+              <div class="about__info-item"><i class="fa-solid fa-location-dot"></i><span>Caen – Alençon</span></div>
+              <div class="about__info-item"><i class="fa-solid fa-graduation-cap"></i><span>BTS SIO SISR</span></div>
+              <div class="about__info-item"><i class="fa-solid fa-car"></i><span>Permis B – Véhiculé</span></div>
+              <div class="about__info-item"><i class="fa-solid fa-calendar"></i><span>Né le 23/01/2006</span></div>
             </div>
-            <div class="about__actions">
-              <a href="assets/cv/CV_Houraoui.pdf" download class="btn btn--outline">
-                <i class="fa-solid fa-file-arrow-down"></i> CV
-              </a>
+            <div class="hero__cta" style="margin:0">
+              <a href="assets/cv/CV_Houraoui.pdf" download class="btn btn--outline"><i class="fa-solid fa-file-arrow-down"></i> Télécharger mon CV</a>
+              <a href="experience.html" class="btn btn--ghost">Mon expérience <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </div>
-
           <div class="about__photo-wrap" data-animate data-delay="150">
-            <div class="about__photo">
-              <img src="assets/img/photo.webp" alt="Ayoub Houraoui" loading="lazy" />
-            </div>
+            <div class="about__photo"><img src="assets/img/photo.webp" alt="Ayoub Houraoui" loading="lazy" /></div>
             <div class="about__stats">
-              <div class="about__stat">
-                <span class="about__stat-n">2</span>
-                <span class="about__stat-l">Ans de BTS</span>
-              </div>
-              <div class="about__stat">
-                <span class="about__stat-n">1</span>
-                <span class="about__stat-l">Stage réalisé</span>
-              </div>
-              <div class="about__stat">
-                <span class="about__stat-n">13</span>
-                <span class="about__stat-l">Certifications</span> <!-- À METTRE À JOUR quand tu ajoutes une certification -->
-              </div>
+              <div class="about__stat"><span class="about__stat-n" data-count="2">0</span><span class="about__stat-l">Ans de BTS</span></div>
+              <div class="about__stat"><span class="about__stat-n" data-count="1">0</span><span class="about__stat-l">Stage réalisé</span></div>
+              <div class="about__stat"><span class="about__stat-n" data-count="13">0</span><span class="about__stat-l">Certifications</span></div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
+    <section id="parcours">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <p class="section-label">Parcours</p>
+          <h2 class="section-title">Formation &amp; étapes clés</h2>
+        </div>
+        <div class="timeline">
+          <div class="tl-item tl-item--now spot" data-animate>
+            <span class="tl-item__date">Déc. 2026</span>
+            <h3>Certifications Cisco &amp; NVIDIA</h3>
+            <p>Adressage réseau et dépannage de base, Find Insights with AI, Base Command Manager, DOCA, MLXLink, Cumulus Linux Essentials…</p>
+            <a class="more" href="certifications.html">Voir les certifications <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="tl-item spot" data-animate data-delay="80">
+            <span class="tl-item__date">11 mai – 12 juin 2026</span>
+            <h3>Stage — DSI de la Mairie d'Hérouville-Saint-Clair</h3>
+            <p>5 semaines en 1ʳᵉ année de BTS SIO : support, parc informatique, réseau et déploiement d'un HomeLab Docker.</p>
+            <a class="more" href="experience.html">Lire le détail <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="tl-item spot" data-animate data-delay="120">
+            <span class="tl-item__date">2025 – 2027</span>
+            <h3>BTS SIO · option SISR</h3>
+            <p>Services Informatiques aux Organisations — Solutions d'Infrastructure, Systèmes et Réseaux. Lycée Jean Rostand, Caen.</p>
+          </div>
+          <div class="tl-item spot" data-animate data-delay="160">
+            <span class="tl-item__date">Juin 2025</span>
+            <h3>Baccalauréat Général</h3>
+            <p>Mathématiques &amp; Sciences de l'Ingénieur — Lycée Alain, Alençon.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="featured">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <p class="section-label">Projets récents</p>
+          <h2 class="section-title">Ce que j'ai construit</h2>
+          <p class="section-desc">Un aperçu de mes réalisations — le reste est sur la page Projets et sur GitHub.</p>
+        </div>
+        <div class="projects__grid">
+          <article class="project-card spot" data-cat="ia" data-animate data-delay="0">
+            <div class="project-card__top"><div class="project-card__icon project-card__icon--purple"><i class="fa-solid fa-robot"></i></div><span class="project-tag">IA · Déc. 2026</span></div>
+            <h3 class="project-card__title">IA locale &amp; RAG</h3>
+            <p class="project-card__desc">Déploiement d'une IA locale avec RAG dans un conteneur LXC sous Proxmox : llama-server, base vectorielle Qdrant, LlamaIndex, API RAG et interface Open WebUI.</p>
+            <div class="project-card__tags"><span>Proxmox LXC</span><span>llama-server</span><span>Qdrant</span><span>LlamaIndex</span><span>Open WebUI</span></div>
+          </article>
+          <article class="project-card spot" data-cat="reseau" data-animate data-delay="80">
+            <div class="project-card__top"><div class="project-card__icon project-card__icon--orange"><i class="fa-solid fa-sitemap"></i></div><span class="project-tag">Réseau</span></div>
+            <h3 class="project-card__title">Architecture 3 tiers &amp; DMZ</h3>
+            <p class="project-card__desc">Mise en œuvre d'une architecture 3 tiers avec zone démilitarisée sous Cisco Packet Tracer, segmentation du réseau et tests de connectivité.</p>
+            <div class="project-card__tags"><span>Packet Tracer</span><span>DMZ</span><span>3 tiers</span></div>
+          </article>
+          <article class="project-card spot" data-cat="securite" data-animate data-delay="160">
+            <div class="project-card__top"><div class="project-card__icon project-card__icon--red"><i class="fa-solid fa-lock"></i></div><span class="project-tag">Sécurité</span></div>
+            <h3 class="project-card__title">Sécurisation des services</h3>
+            <p class="project-card__desc">Mise en place de SSL/TLS, protection contre le brute-force avec Fail2Ban, pare-feu UFW et serveur FTP ProFTPD en environnement de TP.</p>
+            <div class="project-card__tags"><span>SSL/TLS</span><span>Fail2Ban</span><span>UFW</span><span>ProFTPD</span></div>
+          </article>
+        </div>
+        <div class="projects__more" style="gap:.8rem;flex-wrap:wrap">
+          <a href="projets.html" class="btn btn--primary">Tous les projets <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="github.html" class="btn btn--outline"><i class="fa-brands fa-github"></i> Dépôts GitHub</a>
         </div>
       </div>
     </section>
@@ -302,104 +206,75 @@
     <section id="contact">
       <div class="container">
         <div class="contact__inner" data-animate>
-
           <div class="contact__text">
             <p class="section-label">Contact</p>
             <h2 class="section-title">Travaillons ensemble</h2>
-            <p class="contact__desc">Je suis disponible pour un <strong>stage</strong> ou une <strong>alternance</strong> en infrastructure, réseaux ou cybersécurité.</p>
+            <p class="contact__desc">Une question, un projet ou une opportunité en <strong>infrastructure</strong>, <strong>réseaux</strong> ou <strong>cybersécurité</strong> ? Écrivez-moi, je vous réponds avec plaisir.</p>
             <ul class="contact__list">
-              <li>
-                <div class="contact__icon"><i class="fa-solid fa-envelope"></i></div>
-                <div>
-                  <span>Email</span>
-                  <a href="mailto:ayoub.houraoui.contact@gmail.com">ayoub.houraoui.contact@gmail.com</a>
-                </div>
-              </li>
-              <li>
-                <div class="contact__icon"><i class="fa-solid fa-phone"></i></div>
-                <div>
-                  <span>Téléphone</span>
-                  <a href="tel:+33745387234">07 45 38 72 34</a>
-                </div>
-              </li>
-              <li>
-                <div class="contact__icon"><i class="fa-solid fa-location-dot"></i></div>
-                <div>
-                  <span>Localisation</span>
-                  <span>Caen – Alençon (Normandie)</span>
-                </div>
-              </li>
+              <li><div class="contact__icon"><i class="fa-solid fa-envelope"></i></div><div><span>Email</span><a href="mailto:ayoub.houraoui.contact@gmail.com">ayoub.houraoui.contact@gmail.com</a></div></li>
+              <li><div class="contact__icon"><i class="fa-solid fa-phone"></i></div><div><span>Téléphone</span><a href="tel:+33745387234">07 45 38 72 34</a></div></li>
+              <li><div class="contact__icon"><i class="fa-solid fa-location-dot"></i></div><div><span>Localisation</span>Caen – Alençon (Normandie)</div></li>
             </ul>
           </div>
-
           <div class="contact__cta">
-            <p class="contact__cta-hint">
-              <i class="fa-solid fa-sidebar"></i>
-              Retrouvez mes liens directs dans la barre latérale <i class="fa-solid fa-arrow-right"></i>
-            </p>
-            <a href="assets/cv/CV_Houraoui.pdf" download class="btn btn--primary btn--lg btn--full">
-              <i class="fa-solid fa-file-arrow-down"></i> Télécharger mon CV
-            </a>
-            <a href="tel:+33745387234" class="btn btn--outline btn--lg btn--full">
-              <i class="fa-solid fa-phone"></i> 07 45 38 72 34
-            </a>
+            <a href="mailto:ayoub.houraoui.contact@gmail.com" class="btn btn--primary btn--lg btn--full"><i class="fa-solid fa-paper-plane"></i> Envoyer un e-mail</a>
+            <button type="button" class="btn btn--outline btn--lg btn--full" data-copy-mail><i class="fa-regular fa-copy"></i> Copier l'adresse e-mail</button>
+            <a href="assets/cv/CV_Houraoui.pdf" download class="btn btn--outline btn--lg btn--full"><i class="fa-solid fa-file-arrow-down"></i> Télécharger mon CV</a>
+            <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" class="btn btn--outline btn--lg btn--full"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
           </div>
-
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- ── FOOTER ───────────────────────────────────────── -->
   <footer>
-    <div class="container footer__inner">
-      <p class="footer__name">Ayoub Houraoui</p>
-      <p class="footer__sub">BTS SIO · SISR · Caen — <span id="footerYear"></span></p>
-      <div class="footer__socials">
-        <a href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-        <a href="https://github.com/ayoubhry/portfolio"     target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="mailto:ayoub.houraoui.contact@gmail.com"   aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__name">Ayoub Houraoui</p>
+          <p class="footer__sub">Étudiant en BTS SIO option SISR à Caen — infrastructure, réseaux et cybersécurité.</p>
+          <div class="footer__socials">
+            <a class="icon-btn" href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a class="icon-btn" href="https://github.com/ayoubhry" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a class="icon-btn" href="mailto:ayoub.houraoui.contact@gmail.com" aria-label="E-mail"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+        <div><h4>Navigation</h4><ul>
+          <li><a href="index.html">Accueil</a></li><li><a href="experience.html">Expérience</a></li><li><a href="projets.html">Projets</a></li><li><a href="github.html">GitHub</a></li><li><a href="certifications.html">Certifications</a></li>
+        </ul></div>
+        <div><h4>Ressources</h4><ul>
+          <li><a href="assets/cv/CV_Houraoui.pdf" download>Télécharger mon CV</a></li>
+          <li><a href="https://ayoubhry.github.io/docs" target="_blank" rel="noopener">Documentation technique</a></li>
+          <li><a href="index.html#contact">Me contacter</a></li>
+        </ul></div>
       </div>
+      <div class="footer__bottom"><span>© <span id="footerYear"></span> Ayoub Houraoui · BTS SIO SISR · Caen</span><a href="#main">Haut de page ↑</a></div>
     </div>
   </footer>
 
-  <!-- ── UI FIXE (audio + assistant) ─────────────────── -->
-  <button id="audioControl" class="audio-toggle" aria-label="Activer/Désactiver le son">
-    <i class="fa-solid fa-volume-xmark" id="audioIcon"></i>
-  </button>
+  <nav class="side-rail" aria-label="Liens rapides">
+    <a class="side-rail__btn" href="mailto:ayoub.houraoui.contact@gmail.com" aria-label="E-mail"><i class="fa-solid fa-envelope"></i><span>Email</span></a>
+    <a class="side-rail__btn" href="https://www.linkedin.com/in/ayoub-houraoui/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i><span>LinkedIn</span></a>
+    <a class="side-rail__btn" href="https://github.com/ayoubhry" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i><span>GitHub</span></a>
+    <button type="button" class="side-rail__btn side-rail__btn--top" id="toTop" aria-label="Haut de page"><i class="fa-solid fa-chevron-up"></i></button>
+  </nav>
 
-  <audio id="bgMusic" src="assets/audio/background.mp3" loop></audio>
-
-  <!-- Bulle de dialogue (apparaît au clic sur l'assistant) -->
-  <div id="speechBubble" class="speech-bubble speech-bubble--hidden" aria-live="polite">
-    <p id="speechText"></p>
-  </div>
-
-  <!-- Assistant GIF cliquable -->
-  <button class="assistant" id="assistant" aria-label="Cliquer pour interagir">
-    <img src="assets/img/assistant.gif" alt="Assistant animé" draggable="false" />
-  </button>
-
-  <!-- ── TAG MODAL ──────────────────────────────────────── -->
-  <div id="tagModal" class="tag-modal" role="dialog" aria-modal="true" aria-labelledby="tagModalTitle" aria-hidden="true">
-    <div class="tag-modal__backdrop"></div>
-    <div class="tag-modal__panel">
-      <button class="tag-modal__close" id="tagModalClose" aria-label="Fermer">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <div class="tag-modal__icon-wrap" id="tagModalIconWrap">
-        <i id="tagModalIcon" class="fa-solid fa-circle-info"></i>
+  <div class="lock-panel" id="lockPanel" role="dialog" aria-label="Accès protégé" aria-hidden="true">
+    <form id="lockForm" autocomplete="off" novalidate>
+      <label for="lockInput"><i class="fa-solid fa-lock"></i> Entrer le code</label>
+      <div class="lock-panel__row">
+        <input id="lockInput" type="password" inputmode="text" placeholder="Code d'accès" aria-describedby="lockMsg" />
+        <button type="submit" class="lock-panel__ok" aria-label="Valider"><i class="fa-solid fa-arrow-right"></i></button>
       </div>
-      <h3 class="tag-modal__title" id="tagModalTitle">Titre</h3>
-      <p class="tag-modal__desc" id="tagModalDesc">Description</p>
-      <a id="tagModalBtn" href="#" target="_blank" rel="noopener" class="btn btn--primary tag-modal__cta">
-        <i class="fa-brands fa-github"></i> Voir le dépôt
-      </a>
-    </div>
+      <p class="lock-panel__msg" id="lockMsg" role="status"></p>
+    </form>
   </div>
+  <button type="button" id="lockBtn" class="audio-toggle lock-toggle" aria-label="Accès protégé" aria-expanded="false" aria-controls="lockPanel"><i class="fa-solid fa-lock" id="lockIcon"></i></button>
+  <button id="audioControl" class="audio-toggle" aria-label="Activer/Désactiver le son"><i class="fa-solid fa-volume-xmark" id="audioIcon"></i></button>
+  <audio id="bgMusic" src="assets/audio/background.mp3" loop></audio>
+  <div id="speechBubble" class="speech-bubble speech-bubble--hidden" aria-live="polite"><p id="speechText"></p></div>
+  <button class="assistant" id="assistant" aria-label="Cliquer pour interagir"><img src="assets/img/assistant.gif" alt="Assistant animé" draggable="false" /></button>
 
-  <!-- ── SCRIPTS ──────────────────────────────────────── -->
   <script src="js/main.js"></script>
 
 </body>

@@ -85,3 +85,10 @@ Les commentaires `EMPLACEMENT` expliquent quoi copier-coller. Pense aussi à met
 ---
 
 *Fait par Ayoub Houraoui*
+
+## Structure (refonte 2026)
+
+- `index.html` accueil · `experience.html` · `projets.html` · `github.html` (dépôts chargés en direct via l'API GitHub) · `certifications.html`
+- `css/style.css` design system (thème sombre/clair) · `js/main.js` interactions · `js/github.js` page GitHub
+- Raccourcis : `Ctrl/⌘ + K` ou `/` ouvre la palette de commandes.
+- Compteur de certifications : à mettre à jour (valeur `data-count`) dans `index.html` quand vous en ajoutez.

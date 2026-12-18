@@ -1,390 +1,253 @@
 /* ═══════════════════════════════════════════════════════════════
-   PORTFOLIO – HOURAOUI Ayoub
-   main.js · Version 1.1
-   Vanilla JS — Aucune dépendance externe
+   PORTFOLIO — Ayoub Houraoui · JS (refonte 2026)
+   Modules : thème, navbar, progression, reveal, compteurs, terminal,
+   spotlight, palette de commandes, filtres projets, tags, copie e-mail,
+   transitions de page, puis modules conservés (assistant/audio, certifs).
 ═══════════════════════════════════════════════════════════════ */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const norm = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-'use strict';
+/* ── Toast ─────────────────────────────────────────────────── */
+function toast(msg) {
+  let el = $('#toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.append(el); }
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200);
+}
 
-/* ─────────────────────────────────────────────────────────────
-   1. CANVAS BACKGROUND (Hero — Particules connectées)
-───────────────────────────────────────────────────────────── */
-(function initCanvas() {
-  const canvas = document.getElementById('heroCanvas');
-  if (!canvas) return;
-  const ctx    = canvas.getContext('2d');
-  const ACCENT = '0, 200, 255';
-  let width, height, particles;
+/* ── 1. Thème ──────────────────────────────────────────────── */
+function setTheme(t) { document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('theme', t); } catch (_) {} }
+function toggleTheme() { setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
+$$('#themeToggle').forEach(b => b.addEventListener('click', toggleTheme));
 
-  const CONFIG = {
-    particleCount: 60,
-    maxDist:       140,
-    speed:         0.35,
-    radius:        1.5,
-  };
-
-  function resize() {
-    width  = canvas.width  = canvas.offsetWidth;
-    height = canvas.height = canvas.offsetHeight;
-  }
-
-  function createParticle() {
-    return {
-      x:  Math.random() * width,
-      y:  Math.random() * height,
-      vx: (Math.random() - 0.5) * CONFIG.speed,
-      vy: (Math.random() - 0.5) * CONFIG.speed,
-    };
-  }
-
-  function init() {
-    resize();
-    particles = Array.from({ length: CONFIG.particleCount }, createParticle);
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
-
-    particles.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < 0 || p.x > width)  p.vx *= -1;
-      if (p.y < 0 || p.y > height) p.vy *= -1;
-    });
-
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx   = particles[i].x - particles[j].x;
-        const dy   = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < CONFIG.maxDist) {
-          const alpha = 1 - dist / CONFIG.maxDist;
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(${ACCENT}, ${alpha * 0.35})`;
-          ctx.lineWidth   = 0.7;
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.stroke();
-        }
-      }
-    }
-
-    particles.forEach(p => {
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, CONFIG.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${ACCENT}, 0.6)`;
-      ctx.fill();
-    });
-
-    requestAnimationFrame(draw);
-  }
-
-  init();
-  draw();
-  window.addEventListener('resize', resize);
-})();
-
-
-/* ─────────────────────────────────────────────────────────────
-   2. TYPEWRITER EFFECT (Hero subtitle)
-───────────────────────────────────────────────────────────── */
-(function initTypewriter() {
-  const el = document.getElementById('typewriter');
-  if (!el) return;
-
-  const phrases = [
-    'BTS SIO · Option SISR',
-    'Infrastructure & Réseaux',
-    'Cybersécurité',
-    'Windows Server & Linux',
-    'Recherche de stage',
-  ];
-
-  let phraseIdx = 0;
-  let charIdx   = 0;
-  let deleting  = false;
-  let paused    = false;
-
-  function type() {
-    const current = phrases[phraseIdx];
-
-    if (!deleting) {
-      el.textContent = current.slice(0, charIdx + 1);
-      charIdx++;
-      if (charIdx === current.length) {
-        paused = true;
-        setTimeout(() => { paused = false; deleting = true; requestAnimationFrame(tick); }, 2200);
-        return;
-      }
-    } else {
-      el.textContent = current.slice(0, charIdx - 1);
-      charIdx--;
-      if (charIdx === 0) {
-        deleting  = false;
-        phraseIdx = (phraseIdx + 1) % phrases.length;
-      }
-    }
-
-    setTimeout(tick, deleting ? 45 : 85);
-  }
-
-  function tick() {
-    if (!paused) type();
-  }
-
-  setTimeout(tick, 800);
-})();
-
-
-/* ─────────────────────────────────────────────────────────────
-   3. NAVBAR — Scroll + Active link + Mobile menu
-───────────────────────────────────────────────────────────── */
+/* ── 2. Navbar ─────────────────────────────────────────────── */
 (function initNavbar() {
-  const navbar    = document.getElementById('navbar');
-  const navLinks  = document.querySelectorAll('.nav__link');
-  const burgerBtn = document.getElementById('burgerBtn');
-  const navMenu   = document.getElementById('navLinks');
-
+  const navbar = $('#navbar'), links = $$('.nav__link'), burger = $('#burgerBtn'), menu = $('#navLinks');
+  if (!navbar) return;
   const page = document.body.dataset.page || 'home';
-
-  function highlightActiveLink() {
+  const contact = $('#contact');
+  function update() {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
     let current = page;
-    if (page === 'home') {
-      const contact = document.getElementById('contact');
-      if (contact && window.scrollY >= contact.offsetTop - 200) current = 'contact';
-    }
-    navLinks.forEach(link => {
-      link.classList.toggle('active', link.dataset.page === current);
-    });
+    if (page === 'home' && contact && window.scrollY >= contact.offsetTop - 260) current = 'contact';
+    links.forEach(l => l.classList.toggle('active', l.dataset.page === current));
   }
-
-  function onScroll() {
-    navbar.classList.toggle('scrolled', window.scrollY > 40);
-    highlightActiveLink();
-  }
-
-  function closeMenu() {
-    navMenu.classList.remove('open');
-    burgerBtn.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  burgerBtn.addEventListener('click', () => {
-    const open = navMenu.classList.toggle('open');
-    burgerBtn.classList.toggle('open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
+  const close = () => { menu.classList.remove('open'); burger.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); };
+  burger && burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open'); burger.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open));
   });
-
-  navLinks.forEach(link => link.addEventListener('click', closeMenu));
-
-  document.addEventListener('click', e => {
-    if (!navbar.contains(e.target) && navMenu.classList.contains('open')) closeMenu();
-  });
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  links.forEach(l => l.addEventListener('click', close));
+  document.addEventListener('click', e => { if (menu && !navbar.contains(e.target)) close(); });
+  window.addEventListener('scroll', update, { passive: true }); update();
 })();
 
+/* ── 3. Barre de progression ───────────────────────────────── */
+(function initProgress() {
+  const bar = $('#progress'); if (!bar) return;
+  const f = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
+  addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f();
+})();
 
-/* ─────────────────────────────────────────────────────────────
-   4. SCROLL ANIMATIONS (Intersection Observer)
-───────────────────────────────────────────────────────────── */
-(function initScrollAnimations() {
-  const elements = document.querySelectorAll('[data-animate]');
-  if (!elements.length) return;
+/* ── 4. Révélation au scroll ───────────────────────────────── */
+(function initReveal() {
+  const els = $$('[data-animate]'); if (!els.length) return;
+  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in-view')); return; }
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const d = parseInt(en.target.dataset.delay || 0, 10);
+    setTimeout(() => en.target.classList.add('in-view'), d); io.unobserve(en.target);
+  }), { threshold: .1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(e => io.observe(e));
+})();
 
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const delay = parseInt(entry.target.dataset.delay || 0, 10);
-        setTimeout(() => entry.target.classList.add('in-view'), delay);
-        observer.unobserve(entry.target);
+/* ── 5. Compteurs animés ───────────────────────────────────── */
+(function initCounters() {
+  const els = $$('[data-count]'); if (!els.length) return;
+  const run = el => {
+    const end = parseInt(el.dataset.count, 10), suffix = el.dataset.suffix || '';
+    if (reduceMotion) { el.textContent = end + suffix; return; }
+    const t0 = performance.now(), dur = 1400;
+    const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(end * e) + suffix; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { run(en.target); io.unobserve(en.target); } }), { threshold: .6 });
+  els.forEach(e => io.observe(e));
+})();
+
+/* ── 6. Terminal du hero ───────────────────────────────────── */
+(function initTerminal() {
+  const body = $('#terminalBody'); if (!body) return;
+  const certs = body.dataset.certs || '13';
+  const script = [
+    ['cmd', 'whoami'],
+    ['out', 'Ayoub Houraoui · BTS SIO option SISR', 't-ok'],
+    ['cmd', 'cat stack.txt'],
+    ['out', 'Linux · Windows Server · Docker · Proxmox\nCisco · Kali · Active Directory', 't-out'],
+    ['cmd', 'ls certifications | wc -l'],
+    ['out', certs, 't-hl'],
+    ['cmd', 'echo $FOCUS'],
+    ['out', 'infrastructure · réseaux · cybersécurité', 't-out'],
+  ];
+  const prompt = () => '<span class="t-prompt">ayoub@sisr</span><span class="t-out">:</span><span class="t-path">~</span><span class="t-out">$ </span>';
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  if (reduceMotion) {
+    body.innerHTML = script.map(([k, t, c]) => k === 'cmd' ? prompt() + esc(t) : `<span class="${c}">${esc(t)}</span>`).join('\n') + '\n' + prompt() + '<span class="t-caret"></span>';
+    return;
+  }
+  let html = '';
+  const paint = tail => { body.innerHTML = html + tail + '<span class="t-caret"></span>'; };
+  (async function play() {
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    await sleep(500);
+    for (const [kind, text, cls] of script) {
+      if (kind === 'cmd') {
+        for (let i = 1; i <= text.length; i++) { paint(prompt() + esc(text.slice(0, i))); await sleep(34 + Math.random() * 40); }
+        html += prompt() + esc(text) + '\n'; paint(''); await sleep(260);
+      } else {
+        html += `<span class="${cls}">${esc(text)}</span>\n`; paint(''); await sleep(520);
       }
+    }
+    paint(prompt());
+  })();
+})();
+
+/* ── 7. Spotlight sur les cartes ───────────────────────────── */
+(function initSpotlight() {
+  if (reduceMotion || !matchMedia('(hover:hover)').matches) return;
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest && e.target.closest('.spot'); if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px'); card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+})();
+
+/* ── 8. Année du footer ────────────────────────────────────── */
+$$('#footerYear').forEach(e => e.textContent = new Date().getFullYear());
+
+/* ── 9. Filtres projets ────────────────────────────────────── */
+(function initProjectFilters() {
+  const grid = $('#projectsGrid'); if (!grid) return;
+  const cards = $$('.project-card', grid), chips = $$('.filter-chips .chip'), search = $('#projectSearch'), empty = $('#projectsEmpty');
+  let cat = 'all';
+  function apply() {
+    const q = norm(search ? search.value.trim() : ''); let n = 0;
+    cards.forEach(c => {
+      const ok = (cat === 'all' || c.dataset.cat === cat) && (!q || norm(c.textContent).includes(q));
+      c.classList.toggle('is-hidden', !ok); if (ok) n++;
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-  elements.forEach(el => observer.observe(el));
-})();
-
-
-/* ─────────────────────────────────────────────────────────────
-   5. SMOOTH SCROLL (Fallback pour ancres)
-───────────────────────────────────────────────────────────── */
-(function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', e => {
-      const target = document.querySelector(link.getAttribute('href'));
-      if (!target) return;
-      e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 70;
-      window.scrollTo({ top, behavior: 'smooth' });
-    });
-  });
-})();
-
-
-/* ─────────────────────────────────────────────────────────────
-   6. FOOTER — Année dynamique
-───────────────────────────────────────────────────────────── */
-(function initFooterYear() {
-  const el = document.getElementById('footerYear');
-  if (el) el.textContent = new Date().getFullYear();
-})();
-
-
-/* ─────────────────────────────────────────────────────────────
-   7. SKILL CARDS — Staggered entry delay
-───────────────────────────────────────────────────────────── */
-(function initSkillStagger() {
-  document.querySelectorAll('.skill-card[data-animate]').forEach((card, i) => {
-    if (!card.dataset.delay) card.dataset.delay = i * 80;
-  });
-})();
-
-
-/* ─────────────────────────────────────────────────────────────
-   8. PROJECT CARDS — Staggered entry delay
-───────────────────────────────────────────────────────────── */
-(function initProjectStagger() {
-  document.querySelectorAll('.project-card[data-animate]').forEach((card, i) => {
-    if (!card.dataset.delay) card.dataset.delay = i * 80;
-  });
-})();
-
-
-/* ─────────────────────────────────────────────────────────────
-   9. THEME TOGGLE (Clair / Sombre)
-───────────────────────────────────────────────────────────── */
-(function initThemeToggle() {
-  const html    = document.documentElement;
-  const toggles = [
-    document.getElementById('themeToggle'),
-    document.getElementById('themeToggleMobile'),
-  ].filter(Boolean);
-
-  const saved = localStorage.getItem('theme');
-  if (saved) html.setAttribute('data-theme', saved);
-
-  function setTheme(theme) {
-    html.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
+    empty && (empty.hidden = n > 0);
   }
-
-  toggles.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const current = html.getAttribute('data-theme') || 'light';
-      setTheme(current === 'light' ? 'dark' : 'light');
-    });
-  });
+  chips.forEach(ch => ch.addEventListener('click', () => {
+    chips.forEach(c => { c.classList.toggle('is-active', c === ch); c.setAttribute('aria-pressed', String(c === ch)); });
+    cat = ch.dataset.filter; apply();
+  }));
+  search && search.addEventListener('input', apply);
 })();
 
-
-/* ─────────────────────────────────────────────────────────────
-   10. SOCIAL SIDEBAR — Apparition au scroll
-───────────────────────────────────────────────────────────── */
-(function initSocialSidebar() {
-  const sidebar = document.getElementById('socialSidebar');
-  if (!sidebar) return;
-
-  function onScroll() {
-    sidebar.classList.toggle('visible', window.scrollY > 200);
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  const toggleBtn = document.getElementById('socialSidebarToggle');
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      const collapsed = sidebar.classList.toggle('is-collapsed');
-      toggleBtn.setAttribute('aria-expanded', String(!collapsed));
-      toggleBtn.setAttribute('aria-label', collapsed ? 'Afficher les raccourcis' : 'Réduire les raccourcis');
-    });
-  }
-})();
-
-
-/* ─────────────────────────────────────────────────────────────
-   10bis. MODAL DÉTAIL — Expérience professionnelle
-───────────────────────────────────────────────────────────── */
-(function initExpModal() {
-  const openBtn   = document.getElementById('expOpenBtn');
-  const modal     = document.getElementById('expModal');
-  const closeBtn  = document.getElementById('expModalClose');
-  const backdrop  = document.getElementById('expModalBackdrop');
-  if (!openBtn || !modal || !closeBtn || !backdrop) return;
-
-  function openModal() {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    closeBtn.focus();
-  }
-
-  function closeModal() {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    openBtn.focus();
-  }
-
-  openBtn.addEventListener('click', openModal);
-  closeBtn.addEventListener('click', closeModal);
-  backdrop.addEventListener('click', closeModal);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
-  });
-})();
-
-
-/* ─────────────────────────────────────────────────────────────
-   10ter. TAGS CLIQUABLES — Redirection vers la documentation
-───────────────────────────────────────────────────────────── */
+/* ── 10. Tags cliquables → documentation ───────────────────── */
 (function initClickableTags() {
-  const DOCS_BASE_URL = 'https://ayoubhry.github.io/docs/';
-
-  // Transforme un libellé de tag en ancre lisible pour la doc (ex: "Docker & Portainer" → "docker-portainer")
-  function slugify(label) {
-    return label
-      .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // enlève les accents
-      .toLowerCase()
-      .replace(/&/g, ' et ')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '');
-  }
-
-  function goToDocs(tagEl) {
-    const label = tagEl.dataset.tag || tagEl.textContent.trim();
-    const slug = slugify(label);
-    window.open(`${DOCS_BASE_URL}#${slug}`, '_blank', 'noopener');
-  }
-
-  document.querySelectorAll('.tag-clickable').forEach((tagEl) => {
-    // Accessibilité : rendre le tag focusable et identifiable comme un lien
-    tagEl.setAttribute('role', 'link');
-    tagEl.setAttribute('tabindex', '0');
-    if (!tagEl.hasAttribute('aria-label')) {
-      tagEl.setAttribute('aria-label', `Voir la documentation : ${tagEl.dataset.tag || tagEl.textContent.trim()}`);
-    }
-
-    tagEl.addEventListener('click', (e) => {
-      // Empêche le clic de "remonter" vers une carte/bouton parent (ex: la pancarte d'expérience)
-      e.preventDefault();
-      e.stopPropagation();
-      goToDocs(tagEl);
-    });
-
-    tagEl.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        e.stopPropagation();
-        goToDocs(tagEl);
-      }
-    });
+  const BASE = 'https://ayoubhry.github.io/docs/';
+  const slug = l => norm(l).replace(/&/g, ' et ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const go = el => window.open(BASE + '#' + slug(el.dataset.tag || el.textContent.trim()), '_blank', 'noopener');
+  $$('.tag-clickable').forEach(el => {
+    el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
+    el.setAttribute('aria-label', 'Voir la documentation : ' + (el.dataset.tag || el.textContent.trim()));
+    el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); go(el); });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); go(el); } });
   });
 })();
 
+/* ── 11. Copier l'e-mail ───────────────────────────────────── */
+const EMAIL = 'ayoub.houraoui.contact@gmail.com';
+async function copyEmail() {
+  try { await navigator.clipboard.writeText(EMAIL); toast('E-mail copié ✓'); }
+  catch (_) { toast(EMAIL); }
+}
+$$('[data-copy-mail]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); copyEmail(); }));
 
+/* ── 12. Palette de commandes (Ctrl/⌘ + K) ─────────────────── */
+(function initPalette() {
+  const root = $('#cmdk'); if (!root) return;
+  const input = $('#cmdkInput'), list = $('#cmdkList');
+  const items = [
+    { g: 'Pages', i: 'fa-house', t: 'Accueil', h: 'index.html' },
+    { g: 'Pages', i: 'fa-briefcase', t: 'Expérience', h: 'experience.html' },
+    { g: 'Pages', i: 'fa-diagram-project', t: 'Projets', h: 'projets.html' },
+    { g: 'Pages', i: 'fa-brands fa-github', t: 'GitHub', h: 'github.html' },
+    { g: 'Pages', i: 'fa-certificate', t: 'Certifications & badges', h: 'certifications.html' },
+    { g: 'Pages', i: 'fa-envelope', t: 'Contact', h: 'index.html#contact' },
+    { g: 'Actions', i: 'fa-file-arrow-down', t: 'Télécharger mon CV', h: 'assets/cv/CV_Houraoui.pdf', dl: true },
+    { g: 'Actions', i: 'fa-copy', t: 'Copier mon e-mail', fn: copyEmail },
+    { g: 'Actions', i: 'fa-circle-half-stroke', t: 'Changer de thème', fn: toggleTheme, k: 'T' },
+    { g: 'Liens', i: 'fa-brands fa-linkedin', t: 'LinkedIn', h: 'https://www.linkedin.com/in/ayoub-houraoui/', ext: true },
+    { g: 'Liens', i: 'fa-brands fa-github', t: 'Profil GitHub', h: 'https://github.com/ayoubhry', ext: true },
+    { g: 'Liens', i: 'fa-book', t: 'Documentation technique', h: 'https://ayoubhry.github.io/docs', ext: true },
+  ];
+  let shown = [], idx = 0, lastFocus = null;
+  const icon = c => { const i = document.createElement('i'); i.className = (c.includes('fa-brands') ? '' : 'fa-solid ') + c; return i; };
+  function render() {
+    const q = norm(input.value.trim());
+    shown = items.filter(it => !q || norm(it.t + ' ' + it.g).includes(q));
+    idx = Math.min(idx, Math.max(0, shown.length - 1));
+    list.replaceChildren();
+    if (!shown.length) { const p = document.createElement('p'); p.className = 'cmdk__empty'; p.textContent = 'Aucun résultat'; list.append(p); return; }
+    let g = '';
+    shown.forEach((it, n) => {
+      if (it.g !== g) { g = it.g; const h = document.createElement('div'); h.className = 'cmdk__group'; h.textContent = g; list.append(h); }
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'cmdk__item' + (n === idx ? ' is-active' : ''); b.dataset.n = n;
+      b.append(icon(it.i), document.createTextNode(it.t));
+      if (it.k) { const s = document.createElement('small'); s.textContent = it.k; b.append(s); }
+      if (it.ext) { const s = document.createElement('small'); s.textContent = '↗'; b.append(s); }
+      b.addEventListener('click', () => run(it)); b.addEventListener('mousemove', () => setActive(n));
+      list.append(b);
+    });
+  }
+  function setActive(n) { idx = n; $$('.cmdk__item', list).forEach(e => e.classList.toggle('is-active', +e.dataset.n === n)); const a = $('.cmdk__item.is-active', list); a && a.scrollIntoView({ block: 'nearest' }); }
+  function open() { lastFocus = document.activeElement; root.classList.add('is-open'); root.setAttribute('aria-hidden', 'false'); input.value = ''; idx = 0; render(); input.focus(); document.body.style.overflow = 'hidden'; }
+  function close() { root.classList.remove('is-open'); root.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; lastFocus && lastFocus.focus && lastFocus.focus(); }
+  function run(it) {
+    close();
+    if (it.fn) return it.fn();
+    if (it.ext) return window.open(it.h, '_blank', 'noopener');
+    if (it.dl) { const a = document.createElement('a'); a.href = it.h; a.download = ''; document.body.append(a); a.click(); a.remove(); return; }
+    window.location.href = it.h;
+  }
+  input.addEventListener('input', () => { idx = 0; render(); });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive((idx + 1) % shown.length); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((idx - 1 + shown.length) % shown.length); }
+    else if (e.key === 'Enter') { e.preventDefault(); shown[idx] && run(shown[idx]); }
+  });
+  $('.cmdk__backdrop', root).addEventListener('click', close);
+  $$('[data-open-palette]').forEach(b => b.addEventListener('click', open));
+  document.addEventListener('keydown', e => {
+    const typing = /input|textarea|select/i.test((e.target.tagName || '')) || e.target.isContentEditable;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); root.classList.contains('is-open') ? close() : open(); }
+    else if (e.key === 'Escape' && root.classList.contains('is-open')) close();
+    else if (e.key === '/' && !typing) { e.preventDefault(); open(); }
+  });
+})();
+
+/* ── 13. Transition de page ────────────────────────────────── */
+(function initPageTransitions() {
+  if (reduceMotion) return;
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target === '_blank' || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+    if (!/\.html?$|\/$/.test(u.pathname)) return;
+    e.preventDefault(); document.body.classList.add('is-leaving');
+    setTimeout(() => { location.href = u.href; }, 200);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) document.body.classList.remove('is-leaving'); });
+})();
+
+
+/* ═══════ MODULES CONSERVÉS : assistant + audio, tilt 3D, carrousels ═══════ */
 /* ─────────────────────────────────────────────────────────────
    11. AUDIO BACKGROUND + ASSISTANT GIF
    ─────────────────────────────────────────────────────────────
@@ -431,7 +294,7 @@
     'Salut ! Bienvenue sur mon portfolio 👋',
     'Besoin d\'infos ? Contacte-moi !',
     'BTS SIO SISR · Lycée Jean Rostand · Caen',
-    'Je suis à la recherche d\'un stage ou d\'une alternance !',
+    'Jette un œil à mes dépôts sur la page GitHub 💻',
     'Passionné par les réseaux et la cybersécurité 🔐',
     'N\'hésite pas à télécharger mon CV ⬇️',
     'Portfolio fait maison en HTML / CSS / JS ✨',
@@ -863,3 +726,109 @@ if (document.readyState === 'complete') {
     initBadgeCarousel();
   });
 }
+
+
+/* ═══════ LIENS RAPIDES (haut de page) + CADENAS / CODE D'ACCÈS ═══════ */
+(function initSideRail() {
+  const top = $('#toTop'), rail = $('.side-rail'); if (!top || !rail) return;
+  const sync = () => rail.classList.toggle('show', window.scrollY > 80);
+  addEventListener('scroll', sync, { passive: true }); sync();
+  top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+})();
+
+(function initLock() {
+  /* ⚠️ Vérification côté navigateur uniquement : le code est visible dans le source.
+     À changer ici. Ne protège pas de données réellement sensibles. */
+  const ACCESS_CODE = '2026';
+  const btn = $('#lockBtn'), panel = $('#lockPanel'), form = $('#lockForm'), input = $('#lockInput'), msg = $('#lockMsg'), icon = $('#lockIcon');
+  if (!btn || !panel) return;
+  const setUnlocked = () => { btn.classList.add('is-unlocked'); icon.className = 'fa-solid fa-lock-open'; document.body.classList.add('is-unlocked'); };
+  try { if (sessionStorage.getItem('access') === 'ok') setUnlocked(); } catch (_) {}
+  const say = (t, c) => { msg.textContent = t; msg.className = 'lock-panel__msg' + (c ? ' ' + c : ''); };
+  const open = () => { panel.classList.add('is-open'); panel.setAttribute('aria-hidden', 'false'); btn.setAttribute('aria-expanded', 'true'); const f = () => { if (panel.classList.contains('is-open') && document.activeElement !== input) input.focus(); }; setTimeout(f, 60); setTimeout(f, 280); };
+  const close = () => { panel.classList.remove('is-open'); panel.setAttribute('aria-hidden', 'true'); btn.setAttribute('aria-expanded', 'false'); input.blur(); };
+  btn.addEventListener('click', e => { e.stopPropagation(); panel.classList.contains('is-open') ? close() : open(); });
+  document.addEventListener('click', e => { if (panel.classList.contains('is-open') && !panel.contains(e.target)) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('is-open')) { close(); btn.focus(); } });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (input.value === ACCESS_CODE) {
+      try { sessionStorage.setItem('access', 'ok'); } catch (_) {}
+      setUnlocked(); say('Accès accordé ✓', 'is-ok'); input.value = '';
+      document.dispatchEvent(new CustomEvent('portfolio:unlock'));
+      setTimeout(close, 900);
+    } else {
+      say('Code incorrect', 'is-error'); input.select();
+      panel.classList.remove('shake'); void panel.offsetWidth; panel.classList.add('shake');
+    }
+  });
+  input.addEventListener('input', () => say(''));
+})();
+
+
+/* ═══════ CODE KONAMI → ÉMULATEUR GBA ═══════
+   ↑ ↑ ↓ ↓ ← → ← → B A Entrée  → ouvre l'émulateur dans une fenêtre.
+   L'émulateur (assets/gba/gba.html) est chargé à l'ouverture et détruit à la fermeture. */
+(function initKonami() {
+  const SEQ = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a', 'Enter'];
+  let pos = 0, modal = null, frame = null;
+
+  function build() {
+    modal = document.createElement('div');
+    modal.className = 'gba-modal'; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Émulateur Game Boy Advance'); modal.setAttribute('aria-hidden', 'true');
+    modal.innerHTML = '<div class="gba-modal__backdrop"></div><div class="gba-modal__panel"><div class="gba-modal__bar"><span><i class="fa-solid fa-gamepad"></i> Game Boy Advance</span><button type="button" class="gba-modal__close" aria-label="Fermer">✕</button></div></div>';
+    document.body.append(modal);
+    $('.gba-modal__backdrop', modal).addEventListener('click', close);
+    $('.gba-modal__close', modal).addEventListener('click', close);
+  }
+  function closeLock() { // ferme le panneau du cadenas si le code a été saisi dedans
+    const lp = $('#lockPanel'), li = $('#lockInput'), lb = $('#lockBtn'), lm = $('#lockMsg');
+    if (lp) { lp.classList.remove('is-open'); lp.setAttribute('aria-hidden', 'true'); }
+    if (li) { li.value = ''; li.blur(); }
+    if (lb) lb.setAttribute('aria-expanded', 'false');
+    if (lm) { lm.textContent = ''; lm.className = 'lock-panel__msg'; }
+  }
+  function open() {
+    closeLock();
+    if (!modal) build();
+    if (!frame) {
+      frame = document.createElement('iframe');
+      frame.src = 'assets/gba/gba.html'; frame.title = 'Émulateur GBA';
+      frame.setAttribute('allow', 'fullscreen; gamepad; autoplay');
+      $('.gba-modal__panel', modal).append(frame);
+    }
+    modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+    toast('🎮 Code activé !');
+  }
+  function close() {
+    if (!modal) return;
+    modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+    if (frame) { frame.remove(); frame = null; } // coupe l'émulateur et le son
+  }
+  const ALIAS = { Up: 'ArrowUp', Down: 'ArrowDown', Left: 'ArrowLeft', Right: 'ArrowRight' };
+  const ZQSD = { z: 'ArrowUp', s: 'ArrowDown', q: 'ArrowLeft', d: 'ArrowRight' };
+  const IGNORED = ['Shift', 'Control', 'Alt', 'AltGraph', 'Meta', 'CapsLock', 'NumLock', 'Dead'];
+  // Phase de capture : aucun autre script ne peut intercepter les touches avant celui-ci
+  window.addEventListener('keydown', e => {
+    if (location.hash === '#keys') toast('key=' + e.key + ' · code=' + e.code + ' · keyCode=' + e.keyCode);
+    if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) return close();
+    if (modal && modal.classList.contains('is-open')) return;
+    if (e.repeat || IGNORED.includes(e.key) || e.ctrlKey || e.altKey || e.metaKey) return;
+    const t = e.target, typing = t && t.id !== 'lockInput' && t.tagName && (/^(textarea|select)$/i.test(t.tagName) || (/^input$/i.test(t.tagName) && !/^(button|checkbox|radio|submit)$/i.test(t.type)) || t.isContentEditable);
+    if (typing) { pos = 0; return; }
+    const CODES = { 38: 'ArrowUp', 40: 'ArrowDown', 37: 'ArrowLeft', 39: 'ArrowRight' };
+    let k = ALIAS[e.key] || e.key;
+    // Repli si le navigateur ne renseigne pas e.key : on lit e.code, puis e.keyCode
+    if (!k || k === 'Unidentified' || /^Numpad(Up|Down|Left|Right)$/.test(k)) k = /^Arrow/.test(e.code || '') ? e.code : (CODES[e.keyCode] || k);
+    if (t && t.id === 'lockInput' && /^Arrow/.test(k)) { // flèche dans le champ du cadenas : affiche un point comme les autres touches
+      e.preventDefault();
+      t.value += { ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→' }[k];
+      t.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    if (k.length === 1) k = k.toLowerCase();
+    k = ZQSD[k] || k; // clavier AZERTY sans flèches : Z Q S D = ↑ ← ↓ →
+    if (k === 'Enter' || e.code === 'NumpadEnter') k = 'Enter';
+    if (k === SEQ[pos]) { pos++; if (pos === SEQ.length) { pos = 0; e.preventDefault(); open(); } }
+    else pos = (k === SEQ[0]) ? 1 : 0;
+  }, true);
+})();
