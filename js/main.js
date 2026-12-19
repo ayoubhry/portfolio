@@ -773,13 +773,72 @@ if (document.readyState === 'complete') {
   const SEQ = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a', 'Enter'];
   let pos = 0, modal = null, frame = null;
 
+  const GAMES = [
+    { id: 'pokemon', title: 'Pokémon - Émeraude Version', sub: 'Game Boy Advance · RPG', img: 'assets/img/games/pokemon.jpg' },
+    { id: 'mario',   title: 'Mario & Luigi - Superstar Saga', sub: 'Game Boy Advance · RPG', img: 'assets/img/games/mario.jpg' },
+  ];
+  const KEYS = [['Haut', 'Z'], ['Bas', 'S'], ['Gauche', 'Q'], ['Droite', 'D'], ['Bouton A', 'M'], ['Bouton B', 'L'], ['Gâchette L', 'O'], ['Gâchette R', 'P'], ['Start', 'Entrée'], ['Select', 'Maj gauche']];
+
   function build() {
     modal = document.createElement('div');
     modal.className = 'gba-modal'; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Émulateur Game Boy Advance'); modal.setAttribute('aria-hidden', 'true');
-    modal.innerHTML = '<div class="gba-modal__backdrop"></div><div class="gba-modal__panel"><div class="gba-modal__bar"><span><i class="fa-solid fa-gamepad"></i> Game Boy Advance</span><button type="button" class="gba-modal__close" aria-label="Fermer">✕</button></div></div>';
+    modal.innerHTML =
+      '<div class="gba-modal__backdrop"></div>' +
+      '<div class="gba-modal__panel">' +
+        '<div class="gba-modal__bar">' +
+          '<span class="gba-modal__title"><i class="fa-solid fa-gamepad"></i><b id="gbaTitle">Game Boy Advance</b></span>' +
+          '<div class="gba-modal__actions">' +
+            '<button type="button" class="gba-btn" id="gbaBack" hidden><i class="fa-solid fa-arrow-left"></i> Changer de jeu</button>' +
+            '<button type="button" class="gba-btn" id="gbaFs" hidden><i class="fa-solid fa-expand"></i> Plein écran</button>' +
+            '<button type="button" class="gba-modal__close" aria-label="Fermer">✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="gba-modal__body">' +
+          '<div class="gba-screen" id="gbaScreen"></div>' +
+          '<aside class="gba-keys" aria-label="Touches assignées"><h3><i class="fa-regular fa-keyboard"></i> Touches</h3><ul id="gbaKeys"></ul><p>Les touches se modifient dans le menu ⚙ de l’émulateur.</p></aside>' +
+        '</div>' +
+      '</div>';
     document.body.append(modal);
+    const ul = $('#gbaKeys', modal);
+    KEYS.forEach(([n, k]) => { const li = document.createElement('li'); const sp = document.createElement('span'); sp.textContent = n; const kb = document.createElement('kbd'); kb.textContent = k; li.append(sp, kb); ul.append(li); });
     $('.gba-modal__backdrop', modal).addEventListener('click', close);
     $('.gba-modal__close', modal).addEventListener('click', close);
+    $('#gbaBack', modal).addEventListener('click', showPicker);
+    $('#gbaFs', modal).addEventListener('click', () => {
+      const el = $('#gbaScreen', modal);
+      document.fullscreenElement ? document.exitFullscreen() : (el.requestFullscreen && el.requestFullscreen());
+    });
+  }
+  function showPicker() { // écran de choix du jeu
+    const screen = $('#gbaScreen', modal);
+    if (frame) { frame.remove(); frame = null; } // coupe l'émulateur et le son
+    screen.className = 'gba-screen gba-screen--pick'; screen.replaceChildren();
+    $('#gbaTitle', modal).textContent = 'Game Boy Advance';
+    $('#gbaBack', modal).hidden = true; $('#gbaFs', modal).hidden = true;
+    const wrap = document.createElement('div'); wrap.className = 'gba-pick';
+    const h = document.createElement('h2'); h.textContent = 'Choisis ton jeu';
+    const p = document.createElement('p'); p.textContent = 'Les ROMs sont lues depuis le dossier rom du site.';
+    const grid = document.createElement('div'); grid.className = 'gba-pick__grid';
+    GAMES.forEach(g => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'gba-card';
+      b.innerHTML = '<img class="gba-card__cover" src="' + g.img + '" alt="" width="64" height="64" /><span class="gba-card__txt"><strong></strong><small></small></span><i class="fa-solid fa-play gba-card__go"></i>';
+      $('strong', b).textContent = g.title; $('small', b).textContent = g.sub;
+      b.addEventListener('click', () => launch(g));
+      grid.append(b);
+    });
+    wrap.append(h, p, grid); screen.append(wrap);
+    setTimeout(() => { const f = $('.gba-card', screen); f && f.focus(); }, 60);
+  }
+  function launch(g) {
+    const screen = $('#gbaScreen', modal);
+    screen.className = 'gba-screen'; screen.replaceChildren();
+    frame = document.createElement('iframe');
+    frame.src = 'assets/gba/gba.html?game=' + g.id; frame.title = g.title;
+    frame.setAttribute('allow', 'fullscreen; gamepad; autoplay');
+    frame.addEventListener('load', () => frame && frame.focus());
+    screen.append(frame);
+    $('#gbaTitle', modal).textContent = g.title;
+    $('#gbaBack', modal).hidden = false; $('#gbaFs', modal).hidden = false;
   }
   function closeLock() { // ferme le panneau du cadenas si le code a été saisi dedans
     const lp = $('#lockPanel'), li = $('#lockInput'), lb = $('#lockBtn'), lm = $('#lockMsg');
@@ -791,18 +850,14 @@ if (document.readyState === 'complete') {
   function open() {
     closeLock();
     if (!modal) build();
-    if (!frame) {
-      frame = document.createElement('iframe');
-      frame.src = 'assets/gba/gba.html'; frame.title = 'Émulateur GBA';
-      frame.setAttribute('allow', 'fullscreen; gamepad; autoplay');
-      $('.gba-modal__panel', modal).append(frame);
-    }
+    showPicker();
     modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
     toast('🎮 Code activé !');
   }
   function close() {
     if (!modal) return;
     modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+    if (document.fullscreenElement) document.exitFullscreen();
     if (frame) { frame.remove(); frame = null; } // coupe l'émulateur et le son
   }
   const ALIAS = { Up: 'ArrowUp', Down: 'ArrowDown', Left: 'ArrowLeft', Right: 'ArrowRight' };
@@ -831,4 +886,61 @@ if (document.readyState === 'complete') {
     if (k === SEQ[pos]) { pos++; if (pos === SEQ.length) { pos = 0; e.preventDefault(); open(); } }
     else pos = (k === SEQ[0]) ? 1 : 0;
   }, true);
+})();
+
+
+/* ── Portable 3D : ouverture à l'arrivée, balancement doux, survol (parallaxe)
+      et glisser-déposer avec inertie. Un seul rAF, coupé quand le portable est hors écran. ── */
+(function initLaptop3D() {
+  const lap = $('#laptop3d'); if (!lap) return;
+  const host = lap.parentElement;
+  if (reduceMotion) return; // valeurs CSS par défaut : portable ouvert, fixe
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = t => 1 - Math.pow(1 - t, 4);
+  const st = { ry: -16, rx: -20, lid: -88, vry: 0, hover: null, drag: false, lastX: 0, lastT: 0, visible: true, raf: 0, t0: performance.now(), openT0: null };
+
+  function frame(now) {
+    const t = (now - st.t0) / 1000;
+    // 1) ouverture du couvercle (≈ 1,3 s)
+    if (st.openT0 === null) st.openT0 = now;
+    const o = clamp((now - st.openT0 - 150) / 1300, 0, 1);
+    st.lid = -88 + (10 + 88) * ease(o) + (o >= 1 ? Math.sin(t * 0.8) * 0.6 : 0);
+    // 2) cible de rotation : glisser > survol > balancement automatique
+    let tRy, tRx;
+    if (st.drag) { tRy = st.ry; tRx = st.rx; }
+    else if (st.hover) { tRy = st.hover.x * 28; tRx = -20 + st.hover.y * 7; }
+    else { tRy = -6 + Math.sin(t * 0.55) * 20; tRx = -20 + Math.sin(t * 0.37) * 2.2; }
+    if (!st.drag) {
+      st.ry += st.vry; st.vry *= 0.94;                      // inertie après un lancer
+      if (Math.abs(st.vry) < 0.02) st.vry = 0;
+      const k = st.vry ? 0.012 : 0.06;                      // rappel doux vers la cible
+      st.ry += (tRy - st.ry) * k; st.rx += (tRx - st.rx) * 0.06;
+    }
+    st.ry = clamp(st.ry, -62, 62);
+    lap.style.setProperty('--ryn', st.ry.toFixed(2)); lap.style.setProperty('--rxn', st.rx.toFixed(2)); lap.style.setProperty('--lid', st.lid.toFixed(2));
+    st.raf = st.visible ? requestAnimationFrame(frame) : 0;
+  }
+  const start = () => { if (!st.raf) st.raf = requestAnimationFrame(frame); };
+  new IntersectionObserver(es => { st.visible = es[0].isIntersecting; if (st.visible) start(); }, { threshold: 0.05 }).observe(lap);
+  document.addEventListener('visibilitychange', () => { st.visible = !document.hidden; if (st.visible) start(); });
+
+  host.addEventListener('pointermove', e => {
+    if (st.drag) {
+      const dx = e.clientX - st.lastX, dt = Math.max(1, e.timeStamp - st.lastT);
+      st.ry = clamp(st.ry + dx * 0.32, -62, 62); st.vry = clamp(dx / dt * 5, -6, 6);
+      st.rx = clamp(st.rx + (e.movementY || 0) * 0.08, -28, -10);
+      st.lastX = e.clientX; st.lastT = e.timeStamp; return;
+    }
+    const r = lap.getBoundingClientRect();
+    st.hover = { x: clamp(((e.clientX - r.left) / r.width - .5) * 2, -1, 1), y: clamp(((e.clientY - r.top) / r.height - .5) * 2, -1, 1) };
+  });
+  host.addEventListener('pointerleave', () => { st.hover = null; });
+  host.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    st.drag = true; st.vry = 0; st.lastX = e.clientX; st.lastT = e.timeStamp;
+    host.classList.add('is-dragging'); host.setPointerCapture(e.pointerId);
+  });
+  const end = e => { if (!st.drag) return; st.drag = false; host.classList.remove('is-dragging'); try { host.releasePointerCapture(e.pointerId); } catch (_) {} };
+  host.addEventListener('pointerup', end); host.addEventListener('pointercancel', end);
+  start();
 })();

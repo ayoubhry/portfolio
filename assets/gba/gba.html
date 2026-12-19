@@ -1,498 +1,107 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Émulateur Game Boy Advance</title>
-  <style>
-    :root {
-      --bg: #12121a;
-      --surface: #1e1e2c;
-      --indigo: #5c4d9a;
-      --indigo-dark: #433678;
-      --indigo-light: #7c6bc4;
-      --text: #f3f2f8;
-      --muted: #a6a4bd;
-      --accent: #00d4aa;
-      --danger: #ff5f6d;
-      --border: #2f2e45;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top, #1f1c33 0%, var(--bg) 60%);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 1.5rem 1rem 2.5rem;
-    }
-
-    header {
-      width: 100%;
-      max-width: 900px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .brand-badge {
-      background: linear-gradient(135deg, var(--indigo-light), var(--indigo-dark));
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      padding: 0.35rem 0.65rem;
-      border-radius: 6px;
-      box-shadow: 0 4px 12px rgba(92, 77, 154, 0.45);
-    }
-
-    h1 {
-      font-size: 1.2rem;
-      font-weight: 700;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    button, .btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 0.5rem 0.9rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    }
-
-    button:hover, .btn:hover {
-      background: #28273c;
-      border-color: var(--indigo-light);
-    }
-
-    button:active, .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-primary {
-      background: var(--indigo);
-      border-color: var(--indigo-light);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--indigo-light);
-    }
-
-    .btn-danger {
-      color: #ffd5d9;
-      border-color: rgba(255, 95, 109, 0.45);
-    }
-
-    .btn-danger:hover {
-      background: rgba(255, 95, 109, 0.18);
-      border-color: var(--danger);
-    }
-
-    main {
-      width: 100%;
-      max-width: 900px;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .console-shell {
-      background: linear-gradient(180deg, #252238 0%, #191826 100%);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .screen-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 2;
-      background: #0a0a0f;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 3px solid #0e0d14;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #game {
-      width: 100%;
-      height: 100%;
-    }
-
-    .dropzone {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem;
-      gap: 0.9rem;
-      border: 2px dashed rgba(124, 107, 196, 0.45);
-      border-radius: 8px;
-      background: radial-gradient(circle at center, rgba(92, 77, 154, 0.16), rgba(10, 10, 15, 0.95));
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .dropzone.dragover {
-      border-color: var(--accent);
-      background: rgba(0, 212, 170, 0.12);
-    }
-
-    .dropzone h2 {
-      font-size: 1.25rem;
-      color: #fff;
-    }
-
-    .dropzone p {
-      color: var(--muted);
-      max-width: 440px;
-      font-size: 0.92rem;
-      line-height: 1.45;
-    }
-
-    #romInput {
-      display: none;
-    }
-
-    .status-bar {
-      margin-top: 0.75rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .status-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #6c6a85;
-      margin-right: 0.4rem;
-    }
-
-    .status-dot.ready {
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-    }
-
-    .status-dot.error {
-      background: var(--danger);
-      box-shadow: 0 0 8px var(--danger);
-    }
-
-    .error-box {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem;
-      gap: 0.9rem;
-      background: rgba(15, 10, 18, 0.96);
-      z-index: 10;
-    }
-
-    .error-box.visible {
-      display: flex;
-    }
-
-    .error-box h3 {
-      color: var(--danger);
-      font-size: 1.15rem;
-    }
-
-    .error-box p {
-      color: var(--muted);
-      max-width: 460px;
-      font-size: 0.9rem;
-      line-height: 1.45;
-    }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.25rem;
-    }
-
-    .panel h3 {
-      font-size: 0.95rem;
-      margin-bottom: 0.75rem;
-      color: #fff;
-    }
-
-    .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.55rem 1rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .control-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.3rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    kbd {
-      background: #12121b;
-      border: 1px solid #3c3a57;
-      border-radius: 4px;
-      padding: 0.12rem 0.45rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      color: #e9e7f5;
-    }
-
-    footer {
-      margin-top: 1.5rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-align: center;
-      max-width: 720px;
-      line-height: 1.4;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Émulateur Game Boy Advance</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:100%; height:100%; background:#0a0a0f; color:#e9edf8; font-family:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; overflow:hidden; }
+  #game { position:absolute; inset:0; }
+  .overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.9rem; text-align:center; padding:1.5rem; background:radial-gradient(circle at center,#1b1f33,#0a0a0f); z-index:5; }
+  .overlay[hidden] { display:none; }
+  .overlay h2 { font-size:1.15rem; }
+  .overlay p { color:#a6a4bd; font-size:.88rem; line-height:1.5; max-width:460px; }
+  .overlay code { background:#161a2b; border:1px solid #2a3150; border-radius:6px; padding:.1rem .4rem; font-size:.8rem; }
+  .spin { width:34px; height:34px; border-radius:50%; border:3px solid rgba(124,136,255,.25); border-top-color:#7488ff; animation:spin .8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .btn { background:linear-gradient(120deg,#5468ff,#8b5cf6); color:#fff; border:0; padding:.6rem 1.1rem; border-radius:999px; font:inherit; font-weight:600; font-size:.88rem; cursor:pointer; }
+  #err h2 { color:#ff7a85; }
+  input[type=file] { display:none; }
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <span class="brand-badge">GBA</span>
-      <h1>Game Boy Advance</h1>
-    </div>
-    <div class="header-actions">
-      <label class="btn btn-primary" for="romInput">Charger une ROM</label>
-      <button id="fullscreenBtn" type="button">Plein écran</button>
-      <button id="resetBtn" type="button" class="btn-danger" disabled>Changer de ROM</button>
-    </div>
-    <input id="romInput" type="file" accept=".gba,.zip" />
-  </header>
+  <div id="game"></div>
+  <div class="overlay" id="loading"><div class="spin"></div><p id="loadingText">Chargement de la ROM…</p></div>
+  <div class="overlay" id="err" hidden>
+    <h2 id="errTitle">ROM introuvable</h2>
+    <p id="errText"></p>
+    <label class="btn" for="romPick">Choisir la ROM sur mon ordinateur</label>
+    <input id="romPick" type="file" accept=".gba,.zip" />
+  </div>
 
-  <main>
-    <section class="console-shell">
-      <div class="screen-frame" id="screenFrame">
-        <div id="game"></div>
+<script>
+  /* Jeux disponibles : le dossier /rom/ est à la racine du portfolio (assets/gba/ → ../../rom/) */
+  const GAMES = {
+    pokemon: { name: 'Pokemon',    file: '../../rom/Pokemon.gba' },
+    mario:   { name: 'MarioLuigi', file: '../../rom/MarioLuigi.gba' },
+  };
+  const $ = id => document.getElementById(id);
+  const game = GAMES[new URLSearchParams(location.search).get('game')];
+  let started = false;
 
-        <div class="dropzone" id="dropzone">
-          <h2>Glisse ta ROM GBA ici</h2>
-          <p>
-            Sélectionne un fichier <strong>.gba</strong> ou <strong>.zip</strong> depuis ton appareil.
-            Tout s'exécute localement dans ton navigateur via EmulatorJS — aucune ROM n'est envoyée sur un serveur.
-          </p>
-          <label class="btn btn-primary" for="romInput">Parcourir mes fichiers</label>
-        </div>
+  function fail(title, text) {
+    $('loading').hidden = true; $('err').hidden = false;
+    $('errTitle').textContent = title; $('errText').innerHTML = text;
+  }
 
-        <div class="error-box" id="errorBox">
-          <h3>Impossible de charger EmulatorJS</h3>
-          <p id="errorMessage">
-            Le script du moteur (<code>cdn.emulatorjs.org</code>) n'a pas pu être chargé.
-            Vérifie ta connexion Internet ou désactive temporairement ton bloqueur de publicité / bouclier anti-pistage.
-          </p>
-          <button id="retryResetBtn" type="button" class="btn-primary">Retour</button>
-        </div>
-      </div>
+  function startEmulator(url, name) {
+    if (started) return; started = true;
+    $('err').hidden = true; $('loading').hidden = false; $('loadingText').textContent = 'Démarrage de l’émulateur…';
 
-      <div class="status-bar">
-        <div>
-          <span class="status-dot" id="statusDot"></span>
-          <span id="statusText">En attente d'une ROM (.gba ou .zip)</span>
-        </div>
-        <div id="romMeta"></div>
-      </div>
-    </section>
+    window.EJS_player = '#game';
+    window.EJS_core = 'gba';
+    window.EJS_gameName = name;
+    window.EJS_gameUrl = url;
+    window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+    window.EJS_color = '#5468ff';
+    window.EJS_language = 'fr-FR';
+    window.EJS_startOnLoaded = true;
+    window.EJS_Buttons = { settings: true, saveState: true, loadState: true, screenRecord: false, netplay: false, cacheManager: false, contextMenu: false };
+    /* Touches (affichées dans le panneau de droite du portfolio) — index EmulatorJS :
+       0 B · 2 Select · 3 Start · 4-7 croix (↑ ↓ ← →) · 8 A · 10 L · 11 R */
+    window.EJS_defaultControls = { 0: {
+      0:  { value: 'l',     value2: 'BUTTON_2' },
+      2:  { value: 'shift', value2: 'SELECT' },
+      3:  { value: 'enter', value2: 'START' },
+      4:  { value: 'z',     value2: 'DPAD_UP' },
+      5:  { value: 's',     value2: 'DPAD_DOWN' },
+      6:  { value: 'q',     value2: 'DPAD_LEFT' },
+      7:  { value: 'd',     value2: 'DPAD_RIGHT' },
+      8:  { value: 'm',     value2: 'BUTTON_1' },
+      10: { value: 'o',     value2: 'LEFT_TOP_SHOULDER' },
+      11: { value: 'p',     value2: 'RIGHT_TOP_SHOULDER' },
+    } };
+    window.EJS_ready = () => { $('loading').hidden = true; };
+    window.EJS_onGameStart = () => { $('loading').hidden = true; window.focus(); };
 
-    <section class="panel">
-      <h3>Contrôles clavier par défaut (EmulatorJS)</h3>
-      <div class="controls-grid">
-        <div class="control-item"><span>Croix directionnelle</span><kbd>Flèches</kbd></div>
-        <div class="control-item"><span>Bouton A</span><kbd>X</kbd></div>
-        <div class="control-item"><span>Bouton B</span><kbd>Z</kbd></div>
-        <div class="control-item"><span>Gâchette L</span><kbd>Q</kbd></div>
-        <div class="control-item"><span>Gâchette R</span><kbd>E</kbd></div>
-        <div class="control-item"><span>Start</span><kbd>Entrée</kbd></div>
-        <div class="control-item"><span>Select</span><kbd>Maj (Shift)</kbd></div>
-        <div class="control-item"><span>Manette / Tactile</span><kbd>Auto</kbd></div>
-      </div>
-    </section>
-  </main>
+    const s = document.createElement('script');
+    s.src = 'https://cdn.emulatorjs.org/stable/data/loader.js'; s.async = true;
+    s.onerror = () => { started = false; fail('Moteur indisponible', 'Impossible de charger EmulatorJS (<code>cdn.emulatorjs.org</code>). Vérifie ta connexion ou désactive ton bloqueur de publicité.'); };
+    document.body.append(s);
+    setTimeout(() => { $('loading').hidden = true; }, 15000);
+  }
 
-  <footer>
-    Projet statique prêt pour GitHub Pages propulsé par <strong>EmulatorJS</strong> (cœur <code>gba</code>).
-    Utilise uniquement des jeux homebrew libres ou des sauvegardes personnelles de tes propres cartouches.
-  </footer>
+  $('romPick').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    startEmulator(URL.createObjectURL(f), f.name.replace(/\.[^/.]+$/, ''));
+  });
 
-  <script>
-    const romInput = document.getElementById('romInput');
-    const dropzone = document.getElementById('dropzone');
-    const screenFrame = document.getElementById('screenFrame');
-    const statusDot = document.getElementById('statusDot');
-    const statusText = document.getElementById('statusText');
-    const romMeta = document.getElementById('romMeta');
-    const resetBtn = document.getElementById('resetBtn');
-    const fullscreenBtn = document.getElementById('fullscreenBtn');
-    const errorBox = document.getElementById('errorBox');
-    const errorMessage = document.getElementById('errorMessage');
-    const retryResetBtn = document.getElementById('retryResetBtn');
-
-    let currentRomUrl = null;
-    let isLoaded = false;
-
-    function formatSize(bytes) {
-      if (bytes < 1024 * 1024) {
-        return (bytes / 1024).toFixed(1) + ' Ko';
-      }
-      return (bytes / (1024 * 1024)).toFixed(2) + ' Mo';
+  (async function boot() {
+    if (!game) return fail('Aucun jeu choisi', 'Choisis un jeu depuis le portfolio, ou charge une ROM manuellement.');
+    const rel = game.file.replace('../../', '');
+    if (location.protocol === 'file:') {
+      return fail('Dossier rom inaccessible', 'En ouvrant le site directement depuis un fichier (<code>file://</code>), le navigateur interdit de lire <code>' + rel + '</code>.<br>Sers le site en local (<code>python -m http.server</code>) ou via GitHub Pages — ou choisis la ROM à la main.');
     }
-
-    function setStatus(message, state = '') {
-      statusText.textContent = message;
-      statusDot.className = 'status-dot' + (state ? ' ' + state : '');
+    try {
+      const r = await fetch(game.file);
+      if (!r.ok) throw new Error(r.status);
+      const blob = await r.blob();
+      startEmulator(URL.createObjectURL(blob), game.name);
+    } catch (_) {
+      fail('ROM introuvable', 'Le fichier <code>' + rel + '</code> est absent du dossier <code>rom</code> (vérifie le nom exact, majuscules comprises).');
     }
-
-    function showError(message) {
-      if (message) errorMessage.textContent = message;
-      errorBox.classList.add('visible');
-      setStatus('Erreur de chargement', 'error');
-      resetBtn.disabled = false;
-    }
-
-    function launchRom(file) {
-      if (!file) return;
-
-      const ext = file.name.split('.').pop().toLowerCase();
-      if (!['gba', 'zip'].includes(ext)) {
-        setStatus('Format non supporté : choisis un fichier .gba ou .zip.', 'error');
-        return;
-      }
-
-      if (isLoaded) {
-        // Pour éviter tout conflit d'instance EmulatorJS, on recharge proprement si une ROM tourne déjà
-        window.location.reload();
-        return;
-      }
-
-      if (currentRomUrl) {
-        URL.revokeObjectURL(currentRomUrl);
-      }
-
-      currentRomUrl = URL.createObjectURL(file);
-      isLoaded = true;
-
-      dropzone.style.display = 'none';
-      errorBox.classList.remove('visible');
-      resetBtn.disabled = false;
-      romMeta.textContent = `${file.name} (${formatSize(file.size)})`;
-      setStatus('Initialisation d’EmulatorJS (cœur GBA)...', 'ready');
-
-      window.EJS_player = '#game';
-      window.EJS_core = 'gba';
-      window.EJS_gameName = file.name.replace(/\.[^/.]+$/, '');
-      window.EJS_gameUrl = currentRomUrl;
-      window.EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
-      window.EJS_color = '#5c4d9a';
-      window.EJS_language = 'fr-FR';
-      window.EJS_startOnLoaded = true;
-
-      const script = document.createElement('script');
-      script.src = 'https://cdn.emulatorjs.org/stable/data/loader.js';
-      script.async = true;
-      script.onload = () => {
-        setStatus('Émulateur prêt', 'ready');
-      };
-      script.onerror = () => {
-        showError(
-          "Le script loader.js depuis cdn.emulatorjs.org n'a pas pu être chargé. Vérifie ta connexion ou désactive ton bloqueur de publicité."
-        );
-      };
-      document.body.appendChild(script);
-    }
-
-    romInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      launchRom(file);
-    });
-
-    ['dragenter', 'dragover'].forEach((evt) => {
-      dropzone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        dropzone.classList.add('dragover');
-      });
-    });
-
-    ['dragleave', 'drop'].forEach((evt) => {
-      dropzone.addEventListener(evt, (e) => {
-        e.preventDefault();
-        dropzone.classList.remove('dragover');
-      });
-    });
-
-    dropzone.addEventListener('drop', (e) => {
-      const file = e.dataTransfer.files[0];
-      launchRom(file);
-    });
-
-    resetBtn.addEventListener('click', () => {
-      if (currentRomUrl) {
-        URL.revokeObjectURL(currentRomUrl);
-      }
-      window.location.reload();
-    });
-
-    retryResetBtn.addEventListener('click', () => {
-      if (currentRomUrl) {
-        URL.revokeObjectURL(currentRomUrl);
-      }
-      window.location.reload();
-    });
-
-    fullscreenBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) {
-        screenFrame.requestFullscreen?.();
-      } else {
-        document.exitFullscreen?.();
-      }
-    });
-  </script>
+  })();
+</script>
 </body>
 </html>
