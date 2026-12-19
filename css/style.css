@@ -1540,3 +1540,23 @@ body.is-leaving { opacity:0; transition:opacity .22s ease; }
 }
 .laptop3d__pad { box-shadow:inset 0 0 0 .2cqw rgba(0,0,0,.14), inset 0 .3cqw .6cqw rgba(255,255,255,.35); }
 .laptop3d__front { box-shadow:inset 0 .25cqw 0 rgba(255,255,255,.55); }
+
+
+/* ═══════ CLAVIER AZERTY RÉEL (touches individuelles) ═══════ */
+.laptop3d__keys { top:6%; height:63%; left:4%; right:4%; padding:.7cqw; display:grid; grid-template-rows:.78fr repeat(5,1fr); row-gap:.5cqw; border-radius:1cqw;
+  background:linear-gradient(180deg, var(--deck-dark), color-mix(in srgb, var(--deck-dark) 70%, #000)); background-image:none;
+  box-shadow:inset 0 .35cqw .8cqw rgba(0,0,0,.5), 0 0 0 .2cqw rgba(255,255,255,.25), 0 0 3cqw rgba(84,104,255,.25); }
+.laptop3d__pad { height:19%; bottom:5%; }
+.laptop3d .kr { display:grid; grid-template-columns:repeat(30,minmax(0,1fr)); column-gap:.45cqw; min-height:0; }
+.laptop3d .kr--f { grid-template-columns:repeat(14,minmax(0,1fr)); }
+.laptop3d .k { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1cqw; min-width:0; min-height:0; overflow:hidden; border-radius:.6cqw; color:#e6ebff; font:600 max(.36rem,1.5cqw)/1 var(--ff-body, system-ui);
+  background:linear-gradient(180deg,#262d4a 0%,#161b30 100%);
+  box-shadow:inset 0 .14cqw 0 rgba(255,255,255,.16), inset 0 -.2cqw .3cqw rgba(0,0,0,.35), 0 .32cqw 0 #060812, 0 .6cqw .7cqw rgba(0,0,0,.45);
+  text-shadow:0 0 .8cqw rgba(140,165,255,.45); transition:transform .07s, box-shadow .07s, background .07s; }
+.laptop3d .k small { font-size:.78em; font-weight:500; opacity:.72; line-height:1; }
+.laptop3d .k--fn { font-size:max(.3rem,1.15cqw); font-weight:500; opacity:.92; }
+.laptop3d .k--wide { font-size:max(.3rem,1.2cqw); font-weight:500; }
+.laptop3d .k--stack { background:none; box-shadow:none; display:grid; grid-template-rows:1fr 1fr; row-gap:.25cqw; overflow:visible; padding:0; }
+.laptop3d .k--stack .k { border-radius:.5cqw; font-size:max(.3rem,1.1cqw); }
+.laptop3d .k.is-down { transform:translateY(.28cqw); color:#fff; background:linear-gradient(180deg,#3a4a86,#202a52);
+  box-shadow:inset 0 .14cqw 0 rgba(255,255,255,.12), 0 .05cqw 0 #060812, 0 0 1.6cqw rgba(120,150,255,.8); text-shadow:0 0 1.2cqw #9fb4ff; }

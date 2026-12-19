@@ -376,21 +376,44 @@ $$('[data-copy-mail]').forEach(b => b.addEventListener('click', e => { e.prevent
      Musique de fond : premier clic sur la page → lecture
   ──────────────────────────────────────────────────────── */
   if (audio) {
-    /* Continuité entre les pages : état + position de la musique gardés pour la session */
-    const saved     = sessionStorage.getItem('bgMusic');            // 'on' | 'off' | null
-    const savedTime = parseFloat(sessionStorage.getItem('bgMusicTime') || '0');
-    const setIcon   = on => { audioIcon.className = on ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'; };
-
-    audio.addEventListener('loadedmetadata', () => {
-      if (savedTime > 0 && savedTime < audio.duration) audio.currentTime = savedTime;
-    }, { once: true });
-
-    window.addEventListener('pagehide', () => {
+    /* Continuité entre les pages : état + position gardés pour la session.
+       La position est enregistrée en continu (pas seulement à la fermeture de la page),
+       et rattrapée du temps passé à charger la page suivante. */
+    const saved   = sessionStorage.getItem('bgMusic');            // 'on' | 'off' | null
+    const setIcon = on => { audioIcon.className = on ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark'; };
+    const store   = () => {
+      if (!isFinite(audio.currentTime) || audio.currentTime <= 0) return;
       sessionStorage.setItem('bgMusicTime', String(audio.currentTime));
-    });
+      sessionStorage.setItem('bgMusicAt', String(Date.now()));
+    };
 
+    const restore = () => {
+      const t0 = parseFloat(sessionStorage.getItem('bgMusicTime') || '0');
+      const at = parseFloat(sessionStorage.getItem('bgMusicAt') || '0');
+      if (!(t0 > 0) || !isFinite(audio.duration) || audio.duration <= 0) return;
+      const gap = saved === 'on' && at ? Math.min(5, Math.max(0, (Date.now() - at) / 1000)) : 0;
+      audio.currentTime = (t0 + gap) % audio.duration;
+    };
+    // Les métadonnées peuvent être déjà chargées quand ce script s'exécute : on gère les deux cas
+    if (audio.readyState >= 1) restore(); else audio.addEventListener('loadedmetadata', restore, { once: true });
+
+    let lastStore = 0;
+    audio.addEventListener('timeupdate', () => { const n = performance.now(); if (n - lastStore > 400) { lastStore = n; store(); } });
+    window.addEventListener('pagehide', store);
+    window.addEventListener('beforeunload', store);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) store(); });
+    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href]')) store(); }, true);
+
+    // Reprise automatique : si le navigateur refuse le son sans geste, on lit en sourdine
+    // (la position continue d'avancer) et on remet le son dès la première interaction.
+    let mutedResume = false;
+    const unmute = () => { if (!mutedResume) return; mutedResume = false; audio.muted = false; };
+    ['pointerdown', 'keydown', 'touchstart', 'click'].forEach(ev => document.addEventListener(ev, unmute, { capture: true }));
     if (saved === 'on') {
-      audio.play().then(() => setIcon(true)).catch(() => {}); // si bloqué, le 1er clic relance
+      audio.play().then(() => setIcon(true)).catch(() => {
+        audio.muted = true;
+        audio.play().then(() => { mutedResume = true; setIcon(true); }).catch(() => { audio.muted = false; });
+      });
     }
 
     document.addEventListener('click', () => {
@@ -943,4 +966,42 @@ if (document.readyState === 'complete') {
   const end = e => { if (!st.drag) return; st.drag = false; host.classList.remove('is-dragging'); try { host.releasePointerCapture(e.pointerId); } catch (_) {} };
   host.addEventListener('pointerup', end); host.addEventListener('pointercancel', end);
   start();
+})();
+
+
+/* ── Clavier AZERTY du portable : vraies touches, qui s'enfoncent quand on tape ── */
+(function initLaptopKeys() {
+  const tray = $('.laptop3d__keys'); if (!tray) return;
+  // [code physique, légende principale, légende du haut (Maj), largeur en demi-colonnes sur 30]
+  const R = [
+    [['Escape', 'Échap'], ...Array.from({ length: 12 }, (_, i) => ['F' + (i + 1), 'F' + (i + 1)]), ['Delete', 'Suppr']],
+    [['Backquote', '²', '', 2], ['Digit1', '&', '1'], ['Digit2', 'é', '2'], ['Digit3', '"', '3'], ['Digit4', "'", '4'], ['Digit5', '(', '5'], ['Digit6', '-', '6'], ['Digit7', 'è', '7'], ['Digit8', '_', '8'], ['Digit9', 'ç', '9'], ['Digit0', 'à', '0'], ['Minus', ')', '°'], ['Equal', '=', '+'], ['Backspace', '⌫', '', 4]],
+    [['Tab', '⇥', '', 4], ['KeyQ', 'A'], ['KeyW', 'Z'], ['KeyE', 'E'], ['KeyR', 'R'], ['KeyT', 'T'], ['KeyY', 'Y'], ['KeyU', 'U'], ['KeyI', 'I'], ['KeyO', 'O'], ['KeyP', 'P'], ['BracketLeft', '^', '¨'], ['BracketRight', '$', '£'], ['Backslash', '*', 'µ']],
+    [['CapsLock', '⇪', '', 4], ['KeyA', 'Q'], ['KeyS', 'S'], ['KeyD', 'D'], ['KeyF', 'F'], ['KeyG', 'G'], ['KeyH', 'H'], ['KeyJ', 'J'], ['KeyK', 'K'], ['KeyL', 'L'], ['Semicolon', 'M'], ['Quote', 'ù', '%'], ['Enter', 'Entrée ↵', '', 4]],
+    [['ShiftLeft', '⇧', '', 4], ['KeyZ', 'W'], ['KeyX', 'X'], ['KeyC', 'C'], ['KeyV', 'V'], ['KeyB', 'B'], ['KeyN', 'N'], ['KeyM', ',', '?'], ['Comma', ';', '.'], ['Period', ':', '/'], ['Slash', '!', '§'], ['ShiftRight', '⇧', '', 6]],
+    [['ControlLeft', 'Ctrl'], ['Fn', 'Fn'], ['MetaLeft', '⊞'], ['AltLeft', 'Alt'], ['Space', '', '', 12], ['AltRight', 'Alt Gr'], ['ControlRight', 'Ctrl'], ['ArrowLeft', '←'], ['STACK', ['ArrowUp', '↑'], ['ArrowDown', '↓']], ['ArrowRight', '→']],
+  ];
+  const key = ([code, main, top, span]) => {
+    const k = document.createElement('i'); k.className = 'k'; k.dataset.c = code;
+    if (/^F\d+$|^Escape$|^Delete$|^Fn$|^Control|^Alt|^Meta/.test(code)) k.classList.add('k--fn');
+    if (span && span >= 4) k.classList.add('k--wide');
+    k.style.gridColumn = 'span ' + (span || 2);
+    if (top) { const s = document.createElement('small'); s.textContent = top; k.append(s); }
+    k.append(document.createTextNode(main)); return k;
+  };
+  R.forEach((row, i) => {
+    const el = document.createElement('div'); el.className = 'kr' + (i === 0 ? ' kr--f' : '');
+    row.forEach(def => {
+      if (def[0] === 'STACK') {
+        const s = document.createElement('div'); s.className = 'k--stack'; s.style.gridColumn = 'span 2';
+        [def[1], def[2]].forEach(d => { const k = key(d); k.style.gridColumn = ''; s.append(k); }); el.append(s);
+      } else { const k = key(def); if (i === 0) k.style.gridColumn = ''; el.append(k); }
+    });
+    tray.append(el);
+  });
+  // Les touches s'enfoncent quand on tape sur le vrai clavier (par position physique)
+  const find = code => tray.querySelector('[data-c="' + code + '"]');
+  addEventListener('keydown', e => { const k = find(e.code); if (k) k.classList.add('is-down'); });
+  addEventListener('keyup', e => { const k = find(e.code); if (k) k.classList.remove('is-down'); });
+  addEventListener('blur', () => tray.querySelectorAll('.is-down').forEach(k => k.classList.remove('is-down')));
 })();
