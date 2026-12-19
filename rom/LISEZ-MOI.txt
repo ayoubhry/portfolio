@@ -1,0 +1,9 @@
+Place ici les ROMs de tes propres cartouches (noms exacts, majuscules comprises) :
+
+  Pokemon.gba      -> Pokémon - Émeraude Version
+  MarioLuigi.gba   -> Mario & Luigi - Superstar Saga
+
+L'émulateur du portfolio (code Konami) va les chercher dans ce dossier.
+Important : les ROMs ne se lisent que si le site est servi en http(s)
+(GitHub Pages, ou en local : "python -m http.server" puis http://localhost:8000).
+En ouvrant index.html directement (file://), le navigateur bloque la lecture du dossier.
