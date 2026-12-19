@@ -417,14 +417,46 @@ $$('[data-copy-mail]').forEach(b => b.addEventListener('click', e => { e.prevent
     }
 
     document.addEventListener('click', () => {
-      if (sessionStorage.getItem('bgMusic') === 'off' || !audio.paused) return;
+      if (sessionStorage.getItem('bgMusic') === 'off' || !audio.paused || (typeof ducked !== 'undefined' && ducked)) return;
       audio.play()
         .then(() => { setIcon(true); sessionStorage.setItem('bgMusic', 'on'); })
         .catch(() => {});
     }, { once: true });
 
+    /* ── Jeu GBA : la musique du portfolio s'éteint en fondu pendant le jeu,
+          puis revient en fondu quand on quitte le jeu (événement 'portfolio:music'). ── */
+    let ducked = false, resumeAfter = false, fadeTimer = 0, baseVol = 1;
+    const fade = (to, ms, done) => {
+      clearInterval(fadeTimer);
+      const from = audio.volume, t0 = performance.now();
+      fadeTimer = setInterval(() => {
+        const k = Math.min(1, (performance.now() - t0) / ms);
+        audio.volume = Math.max(0, Math.min(1, from + (to - from) * k));
+        if (k >= 1) { clearInterval(fadeTimer); done && done(); }
+      }, 40);
+    };
+    document.addEventListener('portfolio:music', e => {
+      if (e.detail === 'duck' && !ducked) {
+        ducked = true; baseVol = audio.volume > 0 ? audio.volume : 1;
+        resumeAfter = !audio.paused && sessionStorage.getItem('bgMusic') !== 'off';
+        if (!audio.paused) fade(0, 1600, () => { if (ducked) audio.pause(); });
+      } else if (e.detail === 'restore' && ducked) {
+        ducked = false;
+        if (resumeAfter && sessionStorage.getItem('bgMusic') !== 'off') {
+          clearInterval(fadeTimer); audio.volume = 0;
+          audio.play().then(() => fade(baseVol, 1800)).catch(() => { audio.volume = baseVol; });
+          setIcon(true);
+        } else { clearInterval(fadeTimer); audio.volume = baseVol; }
+      }
+    });
+
     audioBtn && audioBtn.addEventListener('click', e => {
       e.stopPropagation();
+      if (ducked) { // pendant le jeu : on mémorise le choix, la musique reprendra (ou non) à la sortie
+        resumeAfter = !resumeAfter;
+        setIcon(resumeAfter); sessionStorage.setItem('bgMusic', resumeAfter ? 'on' : 'off');
+        return;
+      }
       if (audio.paused) {
         audio.play();
         setIcon(true);
@@ -832,8 +864,12 @@ if (document.readyState === 'complete') {
       document.fullscreenElement ? document.exitFullscreen() : (el.requestFullscreen && el.requestFullscreen());
     });
   }
+  const music = d => document.dispatchEvent(new CustomEvent('portfolio:music', { detail: d }));
+  // Le jeu signale son démarrage (message envoyé par assets/gba/gba.html) → fondu de la musique du site
+  window.addEventListener('message', e => { if (frame && e.source === frame.contentWindow && e.data && e.data.type === 'gba-start') music('duck'); });
   function showPicker() { // écran de choix du jeu
     const screen = $('#gbaScreen', modal);
+    music('restore');
     if (frame) { frame.remove(); frame = null; } // coupe l'émulateur et le son
     screen.className = 'gba-screen gba-screen--pick'; screen.replaceChildren();
     $('#gbaTitle', modal).textContent = 'Game Boy Advance';
@@ -882,6 +918,7 @@ if (document.readyState === 'complete') {
     modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
     if (document.fullscreenElement) document.exitFullscreen();
     if (frame) { frame.remove(); frame = null; } // coupe l'émulateur et le son
+    music('restore');
   }
   const ALIAS = { Up: 'ArrowUp', Down: 'ArrowDown', Left: 'ArrowLeft', Right: 'ArrowRight' };
   const ZQSD = { z: 'ArrowUp', s: 'ArrowDown', q: 'ArrowLeft', d: 'ArrowRight' };
